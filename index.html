@@ -3,502 +3,390 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Học Bổng Y Sĩ YHCT K04 – Tập đoàn GEMS &amp; Viện Nghiên Cứu Y Học Sự Sống</title>
+  <title>Đăng Ký Học Bổng Y Sĩ YHCT K04 – Tập đoàn GEMS &amp; Viện Nghiên Cứu Y Học Sự Sống</title>
   <link rel="icon" type="image/png" href="./assets/logo_gems_goc.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./config.js"></script>
   <style>
     :root {
-      --gems-navy: #001F5C;
-      --gems-blue: #0057B8;
-      --gems-sky: #0098EB;
-      --gems-gold: #D4AF37;
+      --gems-deep: #001F5C;
+      --gems-ocean: #0057B8;
+      --gems-aqua: #0098EB;
+      --gems-crystal: #38BDF8;
     }
+
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 45%, #EEF5FC 100%);
-      color: #0F2540;
+      background: linear-gradient(160deg, #E3F4FF 0%, #F4FAFF 40%, #D9F0FF 78%, #CBE9FF 100%);
+      color: #00347A;
       min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
     }
+
+    /* ==================== HIỆU ỨNG NƯỚC TINH KHIẾT 3D CHUYỂN ĐỘNG ==================== */
+    .water-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .caustic-aura {
+      position: absolute;
+      width: 140vw;
+      height: 140vh;
+      top: -20vh;
+      left: -20vw;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(0, 180, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 78% 30%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(0, 120, 230, 0.18) 0%, transparent 50%);
+      animation: causticDrift 16s ease-in-out infinite alternate;
+    }
+    @keyframes causticDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(2%, -1.5%, 0) scale(1.04); }
+      100% { transform: translate3d(-2%, 1.5%, 0) scale(1.01); }
+    }
+
+    /* Giọt nước / Bọt khí Hydrogen 3D nổi trong suốt */
+    .bubble-3d {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(186, 230, 253, 0.55) 28%,
+        rgba(0, 152, 235, 0.16) 68%,
+        rgba(0, 87, 184, 0.08) 100%);
+      box-shadow:
+        inset -4px -6px 12px rgba(0, 87, 184, 0.16),
+        inset 4px 5px 10px rgba(255, 255, 255, 0.85),
+        0 8px 20px rgba(0, 130, 230, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      animation: bubbleRise linear infinite;
+    }
+    @keyframes bubbleRise {
+      0%   { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
+      15%  { opacity: 0.88; }
+      50%  { transform: translateY(-55vh) translateX(18px) scale(1.04); }
+      85%  { opacity: 0.72; }
+      100% { transform: translateY(-120vh) translateX(-14px) scale(0.95); opacity: 0; }
+    }
+
+    /* Sóng nước tinh khiết 3D đa tầng ở đáy trang */
+    .water-waves {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 170px;
+      overflow: hidden;
+      opacity: 0.75;
+    }
+    .wave-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+    }
+    .wave-1 { animation: waveFlow 14s linear infinite; }
+    .wave-2 { animation: waveFlowReverse 20s linear infinite; opacity: 0.65; }
+    @keyframes waveFlow {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes waveFlowReverse {
+      0%   { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* ==================== HEADER & GIAO DIỆN GEMS XANH NƯỚC BIỂN ==================== */
     .ocean-header {
-      background: linear-gradient(135deg, #001F5C 0%, #004599 50%, #0077CC 100%);
-      box-shadow: 0 8px 24px rgba(0, 31, 92, 0.22);
+      background: linear-gradient(135deg, #001F5C 0%, #004DA8 48%, #0098EB 100%);
+      box-shadow: 0 10px 28px rgba(0, 48, 128, 0.28);
     }
     .program-title-glow {
-      text-shadow: 0 0 18px rgba(0, 180, 255, 0.75), 0 2px 6px rgba(0, 20, 60, 0.65);
+      text-shadow: 0 0 22px rgba(125, 211, 252, 0.9), 0 2px 8px rgba(0, 20, 70, 0.75);
       text-wrap: balance;
     }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(0, 152, 235, 0.28);
+      box-shadow:
+        0 18px 46px rgba(0, 68, 156, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .gems-label {
+      color: #004099;
+      font-weight: 700;
+    }
+    .gems-input {
+      color: #002D72;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #93C5FD;
+      transition: all 0.18s ease;
+    }
+    .gems-input::placeholder {
+      color: #6096C8;
+    }
+    .gems-input:focus {
+      border-color: #0077E6;
+      box-shadow: 0 0 0 4px rgba(0, 152, 235, 0.20);
+      outline: none;
+    }
     .btn-ocean-3d {
-      background: linear-gradient(180deg, #0098EB 0%, #0057B8 60%, #003A80 100%);
-      box-shadow: 0 4px 0 #002354, 0 8px 18px rgba(0, 87, 184, 0.32);
+      background: linear-gradient(180deg, #1EB2FF 0%, #0066CC 58%, #003B8E 100%);
+      box-shadow: 0 5px 0 #00235A, 0 12px 26px rgba(0, 102, 204, 0.36);
       transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
     }
     .btn-ocean-3d:hover {
-      filter: brightness(1.07);
+      filter: brightness(1.08);
       transform: translateY(-1px);
     }
     .btn-ocean-3d:active {
       transform: translateY(2px);
-      box-shadow: 0 2px 0 #002354, 0 4px 10px rgba(0, 87, 184, 0.25);
+      box-shadow: 0 2px 0 #00235A, 0 6px 14px rgba(0, 102, 204, 0.28);
     }
-    .card-surface {
+    .suggest-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      margin-top: 4px;
       background: #FFFFFF;
-      border: 1px solid rgba(0, 87, 184, 0.14);
-      box-shadow: 0 10px 30px rgba(0, 31, 92, 0.08);
+      border: 1.5px solid #38BDF8;
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(0, 64, 153, 0.18);
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 60;
     }
-    h1, h2, h3 {
-      text-wrap: balance;
+    .suggest-item {
+      padding: 9px 14px;
+      font-size: 0.875rem;
+      color: #003885;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s ease;
     }
-    p {
-      text-wrap: pretty;
+    .suggest-item:hover {
+      background: #E0F2FE;
+      color: #0057B8;
     }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
 
+  <!-- Nền hiệu ứng nước tinh khiết 3D chuyển động -->
+  <div class="water-scene" aria-hidden="true">
+    <div class="caustic-aura"></div>
+    <div class="bubble-3d" style="width:26px;height:26px;left:8%;animation-duration:13s;animation-delay:0s;"></div>
+    <div class="bubble-3d" style="width:44px;height:44px;left:19%;animation-duration:18s;animation-delay:2s;"></div>
+    <div class="bubble-3d" style="width:18px;height:18px;left:31%;animation-duration:11s;animation-delay:4s;"></div>
+    <div class="bubble-3d" style="width:54px;height:54px;left:47%;animation-duration:21s;animation-delay:1s;"></div>
+    <div class="bubble-3d" style="width:30px;height:30px;left:64%;animation-duration:15s;animation-delay:3s;"></div>
+    <div class="bubble-3d" style="width:22px;height:22px;left:77%;animation-duration:12s;animation-delay:5s;"></div>
+    <div class="bubble-3d" style="width:48px;height:48px;left:88%;animation-duration:19s;animation-delay:0.5s;"></div>
+    <div class="bubble-3d" style="width:16px;height:16px;left:93%;animation-duration:10s;animation-delay:6s;"></div>
+
+    <div class="water-waves">
+      <svg class="wave-layer wave-1" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="rgba(0, 152, 235, 0.16)" d="M0,72 C240,140 480,10 720,72 C960,134 1200,14 1440,72 L1440,160 L0,160 Z"></path>
+      </svg>
+      <svg class="wave-layer wave-2" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="rgba(56, 189, 248, 0.22)" d="M0,96 C300,28 600,148 900,88 C1140,42 1320,120 1440,92 L1440,160 L0,160 Z"></path>
+      </svg>
+    </div>
+  </div>
+
   <!-- Header 3 cột chuẩn GEMS - LIMES -->
   <header class="ocean-header text-white sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-1 md:grid-cols-3 items-center gap-3">
-      <!-- Trái: Logo GEMS + Tập đoàn GEMS -->
-      <a href="./" class="flex items-center justify-center md:justify-start gap-2.5 group">
-        <img src="./assets/logo_gems_goc.png" alt="Tập đoàn GEMS" class="w-11 h-11 rounded-full bg-white/95 p-0.5 shadow object-contain" />
-        <span class="font-bold text-sm md:text-base tracking-wide uppercase">Tập đoàn GEMS</span>
+      <a href="./" class="flex items-center justify-center md:justify-start gap-2.5">
+        <img src="./assets/logo_gems_goc.png" alt="Tập đoàn GEMS" class="w-11 h-11 rounded-full bg-white p-0.5 shadow-md object-contain" />
+        <span class="font-extrabold text-sm md:text-base tracking-wide uppercase text-white">Tập đoàn GEMS</span>
       </a>
 
-      <!-- Giữa: Tên chương trình -->
       <div class="text-center">
-        <h1 id="headerProgramTitle" class="program-title-glow text-lg md:text-xl font-extrabold tracking-wide uppercase text-sky-100">
+        <h1 id="headerProgramTitle" class="program-title-glow text-lg md:text-2xl font-extrabold tracking-wide uppercase text-white">
           Học Bổng Y Sĩ YHCT K04
         </h1>
-        <p class="text-xs text-sky-200/90 mt-0.5">Đăng ký danh sách chính thức &amp; Quản trị hồ sơ</p>
+        <p class="text-xs text-sky-100 font-medium mt-0.5">Cổng Đăng Ký Danh Sách Chính Thức</p>
       </div>
 
-      <!-- Phải: Viện Nghiên Cứu Y Học Sự Sống + Logo LIMES -->
       <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="flex items-center justify-center md:justify-end gap-2.5">
-        <span class="font-bold text-xs md:text-sm tracking-wide uppercase text-right">Viện Nghiên Cứu Y Học Sự Sống</span>
-        <img src="./assets/logo_vien_limes_goc.png" alt="Viện Nghiên Cứu Y Học Sự Sống" class="w-11 h-11 rounded-full bg-white/95 p-0.5 shadow object-contain" />
+        <span class="font-extrabold text-xs md:text-sm tracking-wide uppercase text-right text-white">Viện Nghiên Cứu Y Học Sự Sống</span>
+        <img src="./assets/logo_vien_limes_goc.png" alt="Viện Nghiên Cứu Y Học Sự Sống" class="w-11 h-11 rounded-full bg-white p-0.5 shadow-md object-contain" />
       </a>
     </div>
   </header>
 
-  <!-- Điều hướng chế độ -->
-  <div class="max-w-7xl w-full mx-auto px-4 pt-6">
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <button id="tabBtnForm" onclick="switchView('form')" class="btn-ocean-3d text-white font-semibold px-6 py-2.5 rounded-full text-sm">
-        Đăng ký Học bổng K04
-      </button>
-      <button id="tabBtnAdmin" onclick="switchView('admin')" class="bg-white text-[#001F5C] border border-[#0057B8]/30 hover:bg-sky-50 font-semibold px-6 py-2.5 rounded-full text-sm shadow-sm transition">
-        Cổng Quản trị
-      </button>
-    </div>
-  </div>
-
-  <!-- Nội dung chính -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
-
-    <!-- ==================== VIEW 1: BIỂU MẪU ĐĂNG KÝ K04 ==================== -->
-    <section id="viewForm" class="max-w-3xl mx-auto">
-      <div class="card-surface rounded-2xl p-6 md:p-8">
-        <div class="text-center mb-6">
-          <h2 class="text-2xl font-extrabold text-[#001F5C]">Đăng Ký Danh Sách Chính Thức Học Bổng K04</h2>
-          <p class="text-sm text-slate-600 mt-1.5">
-            Vui lòng điền đầy đủ và chính xác thông tin để Ban Tổ Chức xét duyệt hồ sơ và cấp Thư chúc mừng.
-          </p>
-        </div>
-
-        <form id="k04RegForm" class="space-y-5" onsubmit="handleFormSubmit(event)">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Mã số GEMS của bạn</label>
-              <input type="text" id="f_maGems" placeholder="Ví dụ: 0310DS hoặc 0108SG..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none uppercase" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Họ và tên <span class="text-red-500">*</span></label>
-              <input type="text" id="f_hoTen" required placeholder="Nhập họ tên có dấu tiếng Việt"
-                oninput="this.value = this.value.toUpperCase(); checkNameDiacritics(this.value);"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none uppercase font-medium" />
-              <p id="nameHint" class="text-xs text-amber-600 mt-1 hidden">Gợi ý: Vui lòng gõ đầy đủ dấu tiếng Việt để in chính xác trên Thư chúc mừng.</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Ngày tháng năm sinh <span class="text-red-500">*</span></label>
-              <input type="text" id="f_ngaySinh" required placeholder="DD/MM/YYYY"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Số Điện Thoại <span class="text-red-500">*</span></label>
-              <input type="tel" id="f_soDienThoai" required placeholder="09xxxxxxxx"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Email (@gmail.com) <span class="text-red-500">*</span></label>
-              <input type="email" id="f_email" required placeholder="tenban@gmail.com"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Địa chỉ <span class="text-red-500">*</span></label>
-            <input type="text" id="f_diaChi" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none" />
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-100">
-              <label class="block text-sm font-semibold text-[#001F5C] mb-2">Bạn đã tốt nghiệp? <span class="text-red-500">*</span></label>
-              <div class="space-y-2 text-sm">
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" name="f_totNghiep" value="Cấp 3" class="w-4 h-4 accent-[#0057B8]" />
-                  <span>Cấp 3</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" name="f_totNghiep" value="Trung cấp / Cao Đẳng / Đại học" class="w-4 h-4 accent-[#0057B8]" />
-                  <span>Trung cấp / Cao Đẳng / Đại học</span>
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Bạn thuộc team Tổng Đại Sứ / Đại Sứ nào? <span class="text-red-500">*</span></label>
-              <input type="text" id="f_teamDaiSu" required placeholder="Ví dụ: Ruby / Mỹ Lệ hoặc Bích Phương / Nguyễn Thị Thúy"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none" />
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-100">
-            <label class="block text-sm font-semibold text-[#001F5C] mb-2">
-              Bạn đã hoàn thành học và thi đạt 3 level chương trình đào tạo của Viện Nghiên Cứu YHSS chưa? <span class="text-red-500">*</span>
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="f_level" value="Đã hoàn thành level 1, 2, 3" required class="w-4 h-4 accent-[#0057B8]" />
-                <span>Đã hoàn thành level 1, 2, 3</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="f_level" value="Mới hoàn thành Level 2" class="w-4 h-4 accent-[#0057B8]" />
-                <span>Mới hoàn thành Level 2</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="f_level" value="Mới hoàn thành Level 1" class="w-4 h-4 accent-[#0057B8]" />
-                <span>Mới hoàn thành Level 1</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="f_level" value="Chưa hoàn thành Level nào" class="w-4 h-4 accent-[#0057B8]" />
-                <span>Chưa hoàn thành Level nào</span>
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">
-              Hãy liệt kê 5 máy đủ điều kiện Sứ Giả (Họ tên Khách hàng + Số điện thoại + Địa chỉ)
-            </label>
-            <textarea id="f_namMay" rows="4" placeholder="1. Họ tên KH - SĐT - Địa chỉ&#10;2. ...&#10;3. ...&#10;4. ...&#10;5. ..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none text-sm"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">
-              Máy ghi danh nhận học bổng của bạn (Họ tên Khách hàng + Số điện thoại + Địa chỉ)
-            </label>
-            <textarea id="f_mayGhiDanh" rows="2" placeholder="Họ tên Khách hàng - SĐT - Địa chỉ lắp máy"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none text-sm"></textarea>
-          </div>
-
-          <div class="pt-2 text-center">
-            <button type="submit" id="btnSubmitForm" class="btn-ocean-3d text-white font-bold px-10 py-3.5 rounded-full text-base">
-              Gửi Hồ Sơ Đăng Ký Học Bổng K04
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: CỔNG QUẢN TRỊ & ĐỒNG BỘ ==================== -->
-    <section id="viewAdmin" class="hidden space-y-6">
-
-      <!-- Khung đăng nhập quản trị -->
-      <div id="adminLoginBox" class="max-w-md mx-auto card-surface rounded-2xl p-6 md:p-8 text-center">
-        <h2 class="text-xl font-extrabold text-[#001F5C]">Xác Thực Quản Trị Viên</h2>
-        <p class="text-sm text-slate-600 mt-1 mb-5">Nhập mã PIN quản trị để truy cập danh sách tổng hợp và đồng bộ tự động.</p>
-        <input type="password" id="adminPinInput" placeholder="Nhập mã PIN quản trị"
-          onkeydown="if(event.key==='Enter') handleAdminLogin()"
-          class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center tracking-widest text-base focus:border-[#0057B8] focus:ring-2 focus:ring-sky-200 outline-none mb-4" />
-        <button onclick="handleAdminLogin()" class="btn-ocean-3d text-white font-bold px-8 py-3 rounded-full w-full">
-          Đăng nhập Cổng Quản trị
-        </button>
+  <!-- Nội dung chính: Trang Đăng Ký Độc Lập -->
+  <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+    <div class="glass-card rounded-3xl p-6 md:p-9">
+      <div class="text-center mb-7">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#0057B8] tracking-tight">
+          Đăng Ký Danh Sách Chính Thức Học Bổng K04
+        </h2>
+        <p class="text-sm md:text-base text-[#004494] font-medium mt-2">
+          Điền đầy đủ thông tin chuẩn xác để Ban Tổ Chức xét duyệt hồ sơ và cấp Thư chúc mừng Học bổng Y Sĩ YHCT.
+        </p>
       </div>
 
-      <!-- Bảng điều khiển sau đăng nhập -->
-      <div id="adminDashboard" class="hidden space-y-6">
-
-        <!-- Thanh công cụ trên cùng -->
-        <div class="card-surface rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <form id="k04RegForm" class="space-y-5" onsubmit="handleFormSubmit(event)" autocomplete="off">
+        <!-- Dòng 1: Mã số GEMS + Họ và tên -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <h2 class="text-xl font-extrabold text-[#001F5C]">Bảng Điều Khiển Quản Trị &amp; Sao Lưu K04</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Mọi chỉnh sửa tại đây được khóa bảo vệ, không bị ghi đè khi chạy đồng bộ từ file nguồn.</p>
+            <label for="f_maGems" class="block text-sm gems-label mb-1.5">Mã số GEMS của bạn</label>
+            <input type="text" id="f_maGems" placeholder="Ví dụ: 0310DS hoặc 0108SG..."
+              oninput="this.value = this.value.toUpperCase();"
+              class="w-full px-4 py-2.5 rounded-xl gems-input uppercase font-semibold" />
           </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="triggerSyncNow()" class="btn-ocean-3d text-white font-semibold px-5 py-2.5 rounded-xl text-sm">
-              Đồng bộ ngay
-            </button>
-            <button onclick="triggerFormatSheet()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-              Định dạng bảng màu
-            </button>
-            <button onclick="exportRecordsCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-              Xuất CSV (Excel / Canva)
-            </button>
-            <a id="btnOpenMasterSheet" href="#" target="_blank" rel="noopener" class="bg-sky-100 hover:bg-sky-200 text-[#001F5C] font-semibold px-4 py-2.5 rounded-xl text-sm transition hidden">
-              Mở Bảng tính Master
-            </a>
-            <a id="btnOpenCanva" href="#" target="_blank" rel="noopener" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold px-4 py-2.5 rounded-xl text-sm transition hidden">
-              Mẫu Thư Canva
-            </a>
-            <button onclick="handleAdminLogout()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-              Đăng xuất
-            </button>
+
+          <div>
+            <label for="f_hoTen" class="block text-sm gems-label mb-1.5">Họ và tên (Tự động viết IN HOA) <span class="text-red-500">*</span></label>
+            <input type="text" id="f_hoTen" required placeholder="Nhập họ và tên có dấu tiếng Việt"
+              oninput="handleFullNameInput(this)"
+              class="w-full px-4 py-2.5 rounded-xl gems-input uppercase font-bold tracking-wide" />
+            <div id="nameSpellHint" class="hidden mt-1.5 text-xs rounded-lg bg-sky-50 border border-sky-200 px-3 py-2 text-[#004099]"></div>
           </div>
         </div>
 
-        <!-- Thẻ KPI -->
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <div class="card-surface rounded-xl p-4 text-center">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Tổng hồ sơ</div>
-            <div id="kpiTotal" class="text-2xl font-extrabold text-[#001F5C] mt-1">0</div>
+        <!-- Dòng 2: Ngày sinh + Số điện thoại + Email @gmail.com -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div>
+            <label for="f_ngaySinh" class="block text-sm gems-label mb-1.5">Ngày tháng năm sinh <span class="text-red-500">*</span></label>
+            <input type="text" id="f_ngaySinh" required placeholder="DD/MM/YYYY (VD: 15/08/1985)"
+              class="w-full px-4 py-2.5 rounded-xl gems-input font-medium" />
           </div>
-          <div class="card-surface rounded-xl p-4 text-center">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Đủ ĐK máy</div>
-            <div id="kpiMayOk" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+
+          <div>
+            <label for="f_soDienThoai" class="block text-sm gems-label mb-1.5">Số Điện Thoại <span class="text-red-500">*</span></label>
+            <input type="tel" id="f_soDienThoai" required placeholder="09xxxxxxxx"
+              oninput="validatePhoneLive()"
+              class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold" />
+            <p id="phoneStatus" class="text-xs mt-1 font-semibold hidden"></p>
           </div>
-          <div class="card-surface rounded-xl p-4 text-center">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Đạt học bổng</div>
-            <div id="kpiDatHb" class="text-2xl font-extrabold text-[#0057B8] mt-1">0</div>
-          </div>
-          <div class="card-surface rounded-xl p-4 text-center">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Đã cấp thư</div>
-            <div id="kpiCapThu" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
-          </div>
-          <div class="card-surface rounded-xl p-4 text-center col-span-2 md:col-span-1">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Nguồn đang bật</div>
-            <div id="kpiSources" class="text-2xl font-extrabold text-indigo-600 mt-1">0</div>
+
+          <div>
+            <label for="f_email" class="block text-sm gems-label mb-1.5">Email (@gmail.com) <span class="text-red-500">*</span></label>
+            <input type="email" id="f_email" required placeholder="tenban@gmail.com"
+              oninput="validateEmailLive()"
+              class="w-full px-4 py-2.5 rounded-xl gems-input font-medium" />
+            <p id="emailStatus" class="text-xs mt-1 font-semibold hidden"></p>
           </div>
         </div>
 
-        <!-- Tabs con trong quản trị -->
-        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
-          <button onclick="switchAdminSubTab('records')" id="subBtnRecords" class="px-4 py-2 rounded-lg text-sm font-bold bg-[#0057B8] text-white">
-            Danh sách Hồ sơ K04
-          </button>
-          <button onclick="switchAdminSubTab('sources')" id="subBtnSources" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-200">
-            Nguồn Sao lưu Tự động
-          </button>
-          <button onclick="switchAdminSubTab('logs')" id="subBtnLogs" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-200">
-            Nhật ký Đồng bộ
-          </button>
+        <!-- Dòng 3: Địa chỉ kết hợp chọn tự động 63 tỉnh thành cũ Việt Nam -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div class="md:col-span-2 relative">
+            <label for="f_tinhThanh" class="block text-sm gems-label mb-1.5">Tỉnh / Thành phố (63 tỉnh thành cũ) <span class="text-red-500">*</span></label>
+            <input type="text" id="f_tinhThanh" required placeholder="Gõ tên hoặc viết tắt: HCM, HN, DN..."
+              onfocus="showProvinceSuggestions(this.value)"
+              oninput="showProvinceSuggestions(this.value)"
+              class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold" />
+            <div id="provinceSuggestBox" class="suggest-dropdown hidden"></div>
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="f_diaChiChiTiet" class="block text-sm gems-label mb-1.5">Địa chỉ chi tiết (Số nhà, đường, phường/xã, quận/huyện cũ) <span class="text-red-500">*</span></label>
+            <input type="text" id="f_diaChiChiTiet" required placeholder="Ví dụ: 31 Trương Phước Phan, P. Bình Trị Đông, Q. Bình Tân"
+              class="w-full px-4 py-2.5 rounded-xl gems-input font-medium" />
+          </div>
         </div>
 
-        <!-- SUB-TAB 1: DANH SÁCH HỒ SƠ -->
-        <div id="subRecords" class="card-surface rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center gap-3">
-            <input type="text" id="searchInput" oninput="renderRecordsTable()" placeholder="Tìm theo họ tên, SĐT, mã GEMS, team Đại sứ..."
-              class="flex-1 min-w-[240px] px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0057B8] outline-none text-sm" />
-            <select id="filterStatus" onchange="renderRecordsTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="ALL">Tất cả trạng thái</option>
-              <option value="MAY_OK">Kế toán xác nhận Đủ ĐK / OK</option>
-              <option value="DAT_HB">Đã đạt học bổng</option>
-              <option value="CHUA_THU">Chưa làm thư chúc mừng</option>
-              <option value="ADMIN_LOCKED">Đã chỉnh sửa bởi Admin</option>
+        <!-- Dòng 4: Dropdown Trình độ tốt nghiệp + Gợi ý Team Tổng Đại Sứ / Đại Sứ -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="f_totNghiep" class="block text-sm gems-label mb-1.5">Bạn đã tốt nghiệp? <span class="text-red-500">*</span></label>
+            <select id="f_totNghiep" required class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold cursor-pointer">
+              <option value="">-- Chọn trình độ tốt nghiệp --</option>
+              <option value="Cấp 3">Cấp 3 (THPT)</option>
+              <option value="Trung cấp / Cao Đẳng / Đại học">Trung cấp / Cao Đẳng / Đại học</option>
+              <option value="Cấp 3, Trung cấp / Cao Đẳng / Đại học">Cấp 3 và Trung cấp / Cao Đẳng / Đại học</option>
             </select>
           </div>
 
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left text-xs md:text-sm border-collapse">
-              <thead class="bg-[#001F5C] text-white">
-                <tr>
-                  <th class="p-3 whitespace-nowrap">STT</th>
-                  <th class="p-3 whitespace-nowrap">Mã GEMS</th>
-                  <th class="p-3 whitespace-nowrap">Họ và tên</th>
-                  <th class="p-3 whitespace-nowrap">SĐT</th>
-                  <th class="p-3 whitespace-nowrap">Team Đại Sứ</th>
-                  <th class="p-3 whitespace-nowrap">Kế Toán Máy</th>
-                  <th class="p-3 whitespace-nowrap">Đạt HB</th>
-                  <th class="p-3 whitespace-nowrap">Thư Chúc Mừng</th>
-                  <th class="p-3 whitespace-nowrap">Nguồn</th>
-                  <th class="p-3 text-center whitespace-nowrap">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="recordsTbody" class="divide-y divide-slate-100 bg-white"></tbody>
-            </table>
+          <div class="relative">
+            <label for="f_teamDaiSu" class="block text-sm gems-label mb-1.5">Bạn thuộc team Tổng Đại Sứ / Đại Sứ nào? <span class="text-red-500">*</span></label>
+            <input type="text" id="f_teamDaiSu" required placeholder="Chọn hoặc gõ tên Tổng Đại Sứ / Đại Sứ"
+              onfocus="showTeamSuggestions(this.value)"
+              oninput="showTeamSuggestions(this.value)"
+              class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold" />
+            <div id="teamSuggestBox" class="suggest-dropdown hidden"></div>
           </div>
         </div>
 
-        <!-- SUB-TAB 2: QUẢN LÝ NGUỒN SAO LƯU -->
-        <div id="subSources" class="hidden space-y-5">
-          <div class="card-surface rounded-2xl p-5">
-            <h3 class="text-base font-bold text-[#001F5C] mb-3">Thêm File Nguồn Sao Lưu Mới</h3>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-              <input type="text" id="newSrcCode" placeholder="Mã nguồn (VD: K04_BO_SUNG)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase" />
-              <input type="text" id="newSrcName" placeholder="Tên gợi nhớ file nguồn" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-              <input type="text" id="newSrcUrl" placeholder="Link hoặc ID bảng tính nguồn" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-              <input type="text" id="newSrcTab" placeholder="Tên tab (VD: K04)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-            </div>
-            <div class="mt-3 text-right">
-              <button onclick="handleAddSource()" class="btn-ocean-3d text-white font-semibold px-6 py-2 rounded-xl text-sm">
-                Thêm nguồn sao lưu
-              </button>
-            </div>
-          </div>
-
-          <div class="card-surface rounded-2xl p-5 overflow-x-auto">
-            <table class="w-full text-left text-xs md:text-sm border-collapse">
-              <thead class="bg-[#001F5C] text-white">
-                <tr>
-                  <th class="p-3">Mã nguồn</th>
-                  <th class="p-3">Tên nguồn</th>
-                  <th class="p-3">Tab nguồn</th>
-                  <th class="p-3">Trạng thái bật</th>
-                  <th class="p-3">Lần đồng bộ cuối</th>
-                  <th class="p-3">Số dòng</th>
-                  <th class="p-3">Kết quả</th>
-                </tr>
-              </thead>
-              <tbody id="sourcesTbody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
+        <!-- Dòng 5: Dropdown 3 Level Viện Nghiên Cứu YHSS -->
+        <div>
+          <label for="f_level" class="block text-sm gems-label mb-1.5">
+            Bạn đã hoàn thành học và thi đạt 3 level chương trình đào tạo của Viện Nghiên Cứu YHSS chưa? <span class="text-red-500">*</span>
+          </label>
+          <select id="f_level" required class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold cursor-pointer">
+            <option value="">-- Chọn tiến độ hoàn thành 3 Level --</option>
+            <option value="Đã hoàn thành level 1, 2, 3">Đã hoàn thành level 1, 2, 3</option>
+            <option value="Mới hoàn thành Level 1, Mới hoàn thành Level 2">Mới hoàn thành Level 1 và Level 2</option>
+            <option value="Mới hoàn thành Level 2">Mới hoàn thành Level 2</option>
+            <option value="Mới hoàn thành Level 1">Mới hoàn thành Level 1</option>
+            <option value="Chưa hoàn thành Level nào">Chưa hoàn thành Level nào</option>
+          </select>
         </div>
 
-        <!-- SUB-TAB 3: NHẬT KÝ ĐỒNG BỘ -->
-        <div id="subLogs" class="hidden card-surface rounded-2xl p-5 overflow-x-auto">
-          <table class="w-full text-left text-xs md:text-sm border-collapse">
-            <thead class="bg-[#001F5C] text-white">
-              <tr>
-                <th class="p-3">Thời gian</th>
-                <th class="p-3">Mã nguồn</th>
-                <th class="p-3">Hành động</th>
-                <th class="p-3">Thêm mới</th>
-                <th class="p-3">Cập nhật</th>
-                <th class="p-3">Kết quả</th>
-                <th class="p-3">Chi tiết</th>
-              </tr>
-            </thead>
-            <tbody id="logsTbody" class="divide-y divide-slate-100"></tbody>
-          </table>
+        <!-- Dòng 6: 5 máy đủ điều kiện Sứ Giả -->
+        <div>
+          <label for="f_namMay" class="block text-sm gems-label mb-1.5">
+            Hãy liệt kê 5 máy đủ điều kiện Sứ Giả (Họ tên Khách hàng + Số điện thoại + Địa chỉ)
+          </label>
+          <textarea id="f_namMay" rows="4" placeholder="1. Họ tên KH - SĐT - Địa chỉ&#10;2. ...&#10;3. ...&#10;4. ...&#10;5. ..."
+            class="w-full px-4 py-3 rounded-xl gems-input text-sm font-medium"></textarea>
         </div>
-      </div>
-    </section>
+
+        <!-- Dòng 7: Máy ghi danh nhận học bổng -->
+        <div>
+          <label for="f_mayGhiDanh" class="block text-sm gems-label mb-1.5">
+            Máy ghi danh nhận học bổng của bạn (Họ tên Khách hàng + Số điện thoại + Địa chỉ)
+          </label>
+          <textarea id="f_mayGhiDanh" rows="2" placeholder="Họ tên Khách hàng - SĐT - Địa chỉ lắp đặt máy"
+            class="w-full px-4 py-3 rounded-xl gems-input text-sm font-medium"></textarea>
+        </div>
+
+        <!-- Nút gửi nổi khối 3D -->
+        <div class="pt-3 text-center">
+          <button type="submit" id="btnSubmitForm" class="btn-ocean-3d text-white font-extrabold px-10 py-3.5 rounded-full text-base tracking-wide">
+            Gửi Hồ Sơ Đăng Ký Học Bổng K04
+          </button>
+        </div>
+      </form>
+    </div>
   </main>
 
   <!-- Chân trang căn giữa (không gắn logo theo chuẩn GEMS) -->
-  <footer class="bg-[#001F5C] text-sky-100 mt-12 py-7 px-4 text-center">
+  <footer class="relative z-10 bg-[#001F5C] text-sky-100 mt-10 py-7 px-4 text-center">
     <div class="max-w-4xl mx-auto space-y-2">
-      <p class="font-bold text-sm tracking-wide uppercase">Tập đoàn GEMS – Viện Nghiên Cứu Y Học Sự Sống (LIMES)</p>
-      <p class="text-xs text-sky-200/85">Hotline hỗ trợ: 1900888812 | Email: gemshealthmarketing@gmail.com</p>
-      <div class="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-semibold">
-        <a href="https://gemsgroup.com.vn" target="_blank" rel="noopener" class="hover:text-white underline">Website GEMS</a>
-        <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="hover:text-white underline">Viện Y Học Sự Sống</a>
-        <a href="https://www.facebook.com/VienNghienCuuYHocSuSong" target="_blank" rel="noopener" class="hover:text-white underline">Facebook LIMES</a>
-        <a href="https://www.youtube.com/@VienYHocSuSongLIMES?sub_confirmation=1" target="_blank" rel="noopener" class="hover:text-white underline">YouTube LIMES</a>
+      <p class="font-bold text-sm tracking-wide uppercase text-white">Tập đoàn GEMS – Viện Nghiên Cứu Y Học Sự Sống (LIMES)</p>
+      <p class="text-xs text-sky-200/90">Hotline hỗ trợ: 1900888812 | Email: gemshealthmarketing@gmail.com</p>
+      <div class="flex flex-wrap items-center justify-center gap-5 pt-2 text-xs font-semibold">
+        <a href="https://gemsgroup.com.vn" target="_blank" rel="noopener" class="text-sky-200 hover:text-white underline">Website GEMS</a>
+        <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="text-sky-200 hover:text-white underline">Viện Y Học Sự Sống</a>
+        <a href="https://www.facebook.com/VienNghienCuuYHocSuSong" target="_blank" rel="noopener" class="text-sky-200 hover:text-white underline">Facebook LIMES</a>
+        <a href="https://www.youtube.com/@VienYHocSuSongLIMES?sub_confirmation=1" target="_blank" rel="noopener" class="text-sky-200 hover:text-white underline">YouTube LIMES</a>
       </div>
     </div>
   </footer>
 
-  <!-- Modal Chỉnh sửa Hồ sơ Admin (Center-Screen) -->
-  <div id="editModal" class="fixed inset-0 z-[150] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-sky-100">
-      <div class="flex items-center justify-between border-b pb-3 mb-4">
-        <h3 class="text-lg font-extrabold text-[#001F5C]">Chỉnh Sửa &amp; Duyệt Hồ Sơ K04</h3>
-        <button onclick="closeEditModal()" class="text-slate-500 hover:text-slate-800 font-bold text-xl px-2">&times;</button>
-      </div>
-      <input type="hidden" id="edit_recordKey" />
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-        <div>
-          <label class="font-semibold text-slate-700">Họ và tên</label>
-          <input id="edit_hoTen" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 uppercase" />
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">Mã số GEMS</label>
-          <input id="edit_maGems" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 uppercase" />
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">Số Điện Thoại</label>
-          <input id="edit_soDienThoai" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">Email</label>
-          <input id="edit_email" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">Team Tổng Đại Sứ / Đại Sứ</label>
-          <input id="edit_teamDaiSu" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">Đã làm thư chúc mừng</label>
-          <select id="edit_daLamThu" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 bg-white">
-            <option value="">-- Chọn trạng thái --</option>
-            <option value="Chưa làm">Chưa làm</option>
-            <option value="Đang thiết kế">Đang thiết kế</option>
-            <option value="Đã làm xong">Đã làm xong</option>
-          </select>
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">Kế Toán Xác nhận Số Máy</label>
-          <select id="edit_keToanXacNhan" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 bg-white">
-            <option value="">-- Chọn trạng thái --</option>
-            <option value="Chờ kiểm tra">Chờ kiểm tra</option>
-            <option value="Chưa đủ máy">Chưa đủ máy</option>
-            <option value="Đơn chưa lắp">Đơn chưa lắp</option>
-            <option value="ĐỦ ĐK MÁY">ĐỦ ĐK MÁY</option>
-            <option value="OK">OK</option>
-          </select>
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">ĐẠT HỌC BỔNG</label>
-          <select id="edit_datHocBong" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 bg-white">
-            <option value="">-- Chọn kết quả --</option>
-            <option value="Chờ xét duyệt">Chờ xét duyệt</option>
-            <option value="Cần bổ sung hồ sơ">Cần bổ sung hồ sơ</option>
-            <option value="ĐẠT HỌC BỔNG">ĐẠT HỌC BỔNG</option>
-            <option value="CHƯA ĐẠT">CHƯA ĐẠT</option>
-          </select>
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">CẤP THƯ CHÚC MỪNG</label>
-          <select id="edit_capThuChucMung" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 bg-white">
-            <option value="">-- Chọn trạng thái --</option>
-            <option value="Chưa cấp">Chưa cấp</option>
-            <option value="Đã tạo file">Đã tạo file</option>
-            <option value="ĐÃ CẤP THƯ">ĐÃ CẤP THƯ</option>
-          </select>
-        </div>
-        <div>
-          <label class="font-semibold text-slate-700">Tuần check tri ân</label>
-          <input id="edit_tuanCheckTriAn" placeholder="VD: 16.11 - 30.11.26" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div class="md:col-span-2">
-          <label class="font-semibold text-slate-700">Đơn hàng</label>
-          <textarea id="edit_donHang" rows="3" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300"></textarea>
-        </div>
-        <div class="md:col-span-2">
-          <label class="font-semibold text-slate-700">Ghi chú quản trị</label>
-          <textarea id="edit_ghiChu" rows="2" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300"></textarea>
-        </div>
-      </div>
-      <div class="mt-5 flex justify-end gap-3">
-        <button onclick="closeEditModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-semibold text-sm">Hủy</button>
-        <button onclick="saveAdminEdit()" class="btn-ocean-3d text-white font-bold px-6 py-2.5 rounded-xl text-sm">Lưu &amp; Khóa bảo vệ</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Center-Screen Notification Popup -->
-  <div id="centerPopup" class="fixed inset-0 z-[160] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border border-sky-100">
-      <h3 id="popupTitle" class="text-lg font-extrabold text-[#001F5C]">Thông báo</h3>
-      <p id="popupMessage" class="text-sm text-slate-700 mt-2 whitespace-pre-line"></p>
-      <button onclick="closePopup()" class="btn-ocean-3d text-white font-bold px-8 py-2.5 rounded-full text-sm mt-5">
+  <div id="centerPopup" class="fixed inset-0 z-[160] hidden bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-2 border-sky-200">
+      <h3 id="popupTitle" class="text-xl font-extrabold text-[#0057B8]">Thông báo</h3>
+      <p id="popupMessage" class="text-sm text-[#00347A] font-medium mt-3 whitespace-pre-line leading-relaxed"></p>
+      <button onclick="closePopup()" class="btn-ocean-3d text-white font-bold px-9 py-2.5 rounded-full text-sm mt-6">
         Đóng
       </button>
     </div>
@@ -506,13 +394,99 @@
 
   <script>
     const CFG = window.GEMS_K04_CONFIG || {};
-    let ADMIN_PIN = '';
-    let ALL_RECORDS = [];
-    let ALL_SOURCES = [];
-    let ALL_LOGS = [];
 
-    function getApiUrl() {
-      return (CFG.APPS_SCRIPT_URL || '').trim();
+    // Danh sách chuẩn 63 Tỉnh / Thành phố cũ Việt Nam kèm từ khóa viết tắt
+    const VIETNAM_63_PROVINCES = [
+      { name: 'TP. Hồ Chí Minh', aliases: 'hcm tphcm sg sai gon ho chi minh' },
+      { name: 'TP. Hà Nội', aliases: 'hn ha noi hanoi' },
+      { name: 'TP. Đà Nẵng', aliases: 'dn da nang danang' },
+      { name: 'TP. Hải Phòng', aliases: 'hp hai phong' },
+      { name: 'TP. Cần Thơ', aliases: 'ct can tho' },
+      { name: 'An Giang', aliases: 'ag an giang' },
+      { name: 'Bà Rịa - Vũng Tàu', aliases: 'brvt vt vung tau ba ria' },
+      { name: 'Bắc Giang', aliases: 'bg bac giang' },
+      { name: 'Bắc Kạn', aliases: 'bk bac kan bac can' },
+      { name: 'Bạc Liêu', aliases: 'bl bac lieu' },
+      { name: 'Bắc Ninh', aliases: 'bn bac ninh' },
+      { name: 'Bến Tre', aliases: 'bt ben tre' },
+      { name: 'Bình Định', aliases: 'bdinh binh dinh quy nhon' },
+      { name: 'Bình Dương', aliases: 'bd binh duong thu dau mot' },
+      { name: 'Bình Phước', aliases: 'bp binh phuoc dong xoai' },
+      { name: 'Bình Thuận', aliases: 'bth binh thuan phan thiet' },
+      { name: 'Cà Mau', aliases: 'cm ca mau' },
+      { name: 'Cao Bằng', aliases: 'cb cao bang' },
+      { name: 'Đắk Lắk', aliases: 'dl dak lak dac lac buon ma thuot bmt' },
+      { name: 'Đắk Nông', aliases: 'dnong dak nong gia nghia' },
+      { name: 'Điện Biên', aliases: 'db dien bien' },
+      { name: 'Đồng Nai', aliases: 'dnai dong nai bien hoa' },
+      { name: 'Đồng Tháp', aliases: 'dt dong thap cao lanh' },
+      { name: 'Gia Lai', aliases: 'gl gia lai pleiku' },
+      { name: 'Hà Giang', aliases: 'hg ha giang' },
+      { name: 'Hà Nam', aliases: 'hnam ha nam phu ly' },
+      { name: 'Hà Tĩnh', aliases: 'ht ha tinh' },
+      { name: 'Hải Dương', aliases: 'hd hai duong' },
+      { name: 'Hậu Giang', aliases: 'hgiang hau giang vi thanh' },
+      { name: 'Hòa Bình', aliases: 'hb hoa binh' },
+      { name: 'Hưng Yên', aliases: 'hy hung yen' },
+      { name: 'Khánh Hòa', aliases: 'kh khanh hoa nha trang cam ranh' },
+      { name: 'Kiên Giang', aliases: 'kg kien giang rach gia phu quoc' },
+      { name: 'Kon Tum', aliases: 'kt kon tum' },
+      { name: 'Lai Châu', aliases: 'lc lai chau' },
+      { name: 'Lâm Đồng', aliases: 'ld lam dong da lat bao loc' },
+      { name: 'Lạng Sơn', aliases: 'ls lang son' },
+      { name: 'Lào Cai', aliases: 'lcai lao cai sa pa' },
+      { name: 'Long An', aliases: 'la long an tan an' },
+      { name: 'Nam Định', aliases: 'nd nam dinh' },
+      { name: 'Nghệ An', aliases: 'na nghe an vinh' },
+      { name: 'Ninh Bình', aliases: 'nb ninh binh' },
+      { name: 'Ninh Thuận', aliases: 'nt ninh thuan phan rang' },
+      { name: 'Phú Thọ', aliases: 'pt phu tho viet tri' },
+      { name: 'Phú Yên', aliases: 'py phu yen tuy hoa' },
+      { name: 'Quảng Bình', aliases: 'qb quang binh dong hoi' },
+      { name: 'Quảng Nam', aliases: 'qnam quang nam hoi an tam ky' },
+      { name: 'Quảng Ngãi', aliases: 'qngai quang ngai' },
+      { name: 'Quảng Ninh', aliases: 'qn quang ninh ha long' },
+      { name: 'Quảng Trị', aliases: 'qt quang tri dong ha' },
+      { name: 'Sóc Trăng', aliases: 'st soc trang' },
+      { name: 'Sơn La', aliases: 'sl son la' },
+      { name: 'Tây Ninh', aliases: 'tn tây ninh tay ninh' },
+      { name: 'Thái Bình', aliases: 'tb thai binh' },
+      { name: 'Thái Nguyên', aliases: 'tnguyen thai nguyen' },
+      { name: 'Thanh Hóa', aliases: 'th thanh hoa' },
+      { name: 'Thừa Thiên Huế', aliases: 'hue thua thien hue tth' },
+      { name: 'Tiền Giang', aliases: 'tg tien giang my tho' },
+      { name: 'Trà Vinh', aliases: 'tv tra vinh' },
+      { name: 'Tuyên Quang', aliases: 'tq tuyen quang' },
+      { name: 'Vĩnh Long', aliases: 'vl vinh long' },
+      { name: 'Vĩnh Phúc', aliases: 'vp vinh phuc vinh yen' },
+      { name: 'Yên Bái', aliases: 'yb yen bai' }
+    ];
+
+    let TEAM_SUGGESTIONS = [
+      'Ruby / Lê Thị Mỹ Lệ',
+      'Ruby / Nguyễn Thị Yến',
+      'Ruby / Nguyễn Thị Ngọc Linh',
+      'Ruby / Nguyễn Hải Anh',
+      'Ruby / Lê Ngọc Diễm Châu',
+      'Bích Phương / Nguyễn Thị Thúy',
+      'Bích Phương / Nguyễn Minh Nhật',
+      '0208 / Triệu Kim Ngọc',
+      'Thuyền Vân'
+    ];
+
+    // Từ điển gợi ý chính tả tiếng Việt phổ biến cho Họ & Tên đệm
+    const VN_NAME_DICT = {
+      'NGUYEN': 'NGUYỄN', 'TRAN': 'TRẦN', 'PHAM': 'PHẠM', 'HOANG': 'HOÀNG',
+      'HUYNH': 'HUỲNH', 'PHAN': 'PHAN', 'VU': 'VŨ', 'VO': 'VÕ', 'DANG': 'ĐẶNG',
+      'BUI': 'BÙI', 'DO': 'ĐỖ', 'HO': 'HỒ', 'NGO': 'NGÔ', 'DUONG': 'DƯƠNG',
+      'LY': 'LÝ', 'LE': 'LÊ', 'DOAN': 'ĐOÀN', 'TRUONG': 'TRƯƠNG', 'PHUNG': 'PHÙNG',
+      'DINH': 'ĐINH', 'DAO': 'ĐÀO', 'LUONG': 'LƯƠNG', 'TRINH': 'TRỊNH', 'DAM': 'ĐÀM',
+      'THI': 'THỊ', 'VAN': 'VĂN', 'QUOC': 'QUỐC', 'DUC': 'ĐỨC', 'THANH': 'THANH',
+      'THUY': 'THÚY', 'NGOC': 'NGỌC', 'PHUONG': 'PHƯƠNG', 'HUONG': 'HƯƠNG', 'HONG': 'HỒNG'
+    };
+
+    function removeAccents(str) {
+      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
     }
 
     function showPopup(title, message) {
@@ -525,396 +499,219 @@
       document.getElementById('centerPopup').classList.add('hidden');
     }
 
-    function checkNameDiacritics(val) {
-      const hint = document.getElementById('nameHint');
-      const hasDiacritic = /[À-Ỹà-ỹĐđ]/.test(val);
-      if (val.trim().length >= 5 && !hasDiacritic) {
-        hint.classList.remove('hidden');
+    // Tự động viết IN HOA Họ và tên + đề xuất kiểm tra chính tả tiếng Việt
+    function handleFullNameInput(input) {
+      const pos = input.selectionStart;
+      input.value = input.value.toUpperCase();
+      try { input.setSelectionRange(pos, pos); } catch (e) {}
+
+      const val = input.value.trim();
+      const hintEl = document.getElementById('nameSpellHint');
+      if (!val) {
+        hintEl.classList.add('hidden');
+        return;
+      }
+
+      const words = val.split(/\s+/);
+      const hasDiacritic = /[À-ỸĐ]/.test(val);
+      let suggested = words.map(w => VN_NAME_DICT[w] || w).join(' ');
+      const msgs = [];
+
+      if (words.length < 2) {
+        msgs.push('Cần nhập đầy đủ cả Họ và Tên (ít nhất 2 từ).');
+      }
+      if (!hasDiacritic && val.length >= 4) {
+        msgs.push('Chưa thấy dấu tiếng Việt. Vui lòng gõ đầy đủ dấu để in chuẩn trên Thư chúc mừng.');
+      }
+      if (/\s{2,}/.test(input.value)) {
+        msgs.push('Có khoảng trắng thừa giữa các từ.');
+      }
+
+      if (suggested !== val || msgs.length > 0) {
+        let html = msgs.join(' ');
+        if (suggested !== val) {
+          html += ` <button type="button" onclick="applyNameSuggestion('${suggested.replace(/'/g, "\\'")}')" class="ml-1 inline-block px-2.5 py-0.5 rounded-full bg-[#0057B8] text-white font-bold hover:bg-[#003B8E]">Đề xuất: ${suggested}</button>`;
+        }
+        hintEl.innerHTML = html;
+        hintEl.classList.remove('hidden');
       } else {
-        hint.classList.add('hidden');
+        hintEl.innerHTML = '<span class="text-emerald-700 font-bold">Họ và tên hợp lệ, rõ dấu tiếng Việt.</span>';
+        hintEl.classList.remove('hidden');
       }
     }
 
-    function removeAccents(str) {
-      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+    function applyNameSuggestion(text) {
+      const input = document.getElementById('f_hoTen');
+      input.value = text.replace(/\s+/g, ' ').trim().toUpperCase();
+      handleFullNameInput(input);
     }
 
-    function switchView(mode) {
-      const isForm = mode === 'form';
-      document.getElementById('viewForm').classList.toggle('hidden', !isForm);
-      document.getElementById('viewAdmin').classList.toggle('hidden', isForm);
-
-      document.getElementById('tabBtnForm').className = isForm
-        ? 'btn-ocean-3d text-white font-semibold px-6 py-2.5 rounded-full text-sm'
-        : 'bg-white text-[#001F5C] border border-[#0057B8]/30 hover:bg-sky-50 font-semibold px-6 py-2.5 rounded-full text-sm shadow-sm transition';
-      document.getElementById('tabBtnAdmin').className = !isForm
-        ? 'btn-ocean-3d text-white font-semibold px-6 py-2.5 rounded-full text-sm'
-        : 'bg-white text-[#001F5C] border border-[#0057B8]/30 hover:bg-sky-50 font-semibold px-6 py-2.5 rounded-full text-sm shadow-sm transition';
-    }
-
-    function switchAdminSubTab(tab) {
-      ['records', 'sources', 'logs'].forEach(t => {
-        const cap = t.charAt(0).toUpperCase() + t.slice(1);
-        document.getElementById('sub' + cap).classList.toggle('hidden', t !== tab);
-        document.getElementById('subBtn' + cap).className = t === tab
-          ? 'px-4 py-2 rounded-lg text-sm font-bold bg-[#0057B8] text-white'
-          : 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-200';
-      });
-    }
-
-    async function apiPost(payload) {
-      const url = getApiUrl();
-      if (!url) {
-        throw new Error('Hệ thống chưa được kết nối máy chủ xử lý. Quản trị viên vui lòng cấu hình liên kết triển khai.');
+    function validatePhoneLive() {
+      const el = document.getElementById('f_soDienThoai');
+      const st = document.getElementById('phoneStatus');
+      const digits = el.value.replace(/\D/g, '');
+      if (!digits) { st.classList.add('hidden'); return; }
+      if (/^0\d{9,10}$/.test(digits)) {
+        st.textContent = 'Số điện thoại hợp lệ.';
+        st.className = 'text-xs mt-1 font-semibold text-emerald-700';
+      } else {
+        st.textContent = 'Cần 10–11 chữ số và bắt đầu bằng số 0.';
+        st.className = 'text-xs mt-1 font-semibold text-red-600';
       }
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
     }
+
+    function validateEmailLive() {
+      const el = document.getElementById('f_email');
+      const st = document.getElementById('emailStatus');
+      const val = el.value.trim().toLowerCase();
+      if (!val) { st.classList.add('hidden'); return; }
+      if (/^[a-z0-9._%+-]+@gmail\.com$/i.test(val)) {
+        st.textContent = 'Địa chỉ @gmail.com hợp lệ.';
+        st.className = 'text-xs mt-1 font-semibold text-emerald-700';
+      } else {
+        st.textContent = 'Vui lòng nhập đúng đuôi @gmail.com (VD: tenban@gmail.com).';
+        st.className = 'text-xs mt-1 font-semibold text-red-600';
+      }
+    }
+
+    // Tự động gợi ý 63 Tỉnh / Thành phố cũ
+    function showProvinceSuggestions(query) {
+      const box = document.getElementById('provinceSuggestBox');
+      const q = removeAccents(query.trim());
+      const matches = VIETNAM_63_PROVINCES.filter(p => !q || removeAccents(p.name).includes(q) || p.aliases.includes(q)).slice(0, 12);
+      if (matches.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.innerHTML = matches.map(p =>
+        `<div class="suggest-item" onmousedown="selectProvince('${p.name.replace(/'/g, "\\'")}')">${p.name}</div>`
+      ).join('');
+      box.classList.remove('hidden');
+    }
+
+    function selectProvince(name) {
+      document.getElementById('f_tinhThanh').value = name;
+      document.getElementById('provinceSuggestBox').classList.add('hidden');
+    }
+
+    // Tự động gợi ý Team Tổng Đại Sứ / Đại Sứ
+    function showTeamSuggestions(query) {
+      const box = document.getElementById('teamSuggestBox');
+      const q = removeAccents(query.trim());
+      const matches = TEAM_SUGGESTIONS.filter(t => !q || removeAccents(t).includes(q)).slice(0, 10);
+      if (matches.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.innerHTML = matches.map(t =>
+        `<div class="suggest-item" onmousedown="selectTeam('${t.replace(/'/g, "\\'")}')">${t}</div>`
+      ).join('');
+      box.classList.remove('hidden');
+    }
+
+    function selectTeam(name) {
+      document.getElementById('f_teamDaiSu').value = name;
+      document.getElementById('teamSuggestBox').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#f_tinhThanh') && !e.target.closest('#provinceSuggestBox')) {
+        document.getElementById('provinceSuggestBox').classList.add('hidden');
+      }
+      if (!e.target.closest('#f_teamDaiSu') && !e.target.closest('#teamSuggestBox')) {
+        document.getElementById('teamSuggestBox').classList.add('hidden');
+      }
+    });
 
     async function handleFormSubmit(e) {
       e.preventDefault();
-      const gradChecked = Array.from(document.querySelectorAll('input[name="f_totNghiep"]:checked')).map(el => el.value);
-      if (gradChecked.length === 0) {
-        showPopup('Thiếu thông tin', 'Vui lòng chọn ít nhất một mục ở câu hỏi "Bạn đã tốt nghiệp?".');
+      const apiUrl = (CFG.APPS_SCRIPT_URL || '').trim();
+      if (!apiUrl) {
+        showPopup('Chưa kết nối máy chủ', 'Hệ thống đang hoàn tất kết nối dữ liệu. Vui lòng thử lại sau ít phút.');
         return;
       }
-      const levelRadio = document.querySelector('input[name="f_level"]:checked');
-      const phoneRaw = document.getElementById('f_soDienThoai').value.replace(/\D/g, '');
-      const emailRaw = document.getElementById('f_email').value.trim().toLowerCase();
 
-      if (!/^0\d{9,10}$/.test(phoneRaw)) {
-        showPopup('Số điện thoại chưa đúng', 'Vui lòng nhập số điện thoại Việt Nam gồm 10 đến 11 chữ số, bắt đầu bằng số 0.');
+      const hoTen = document.getElementById('f_hoTen').value.replace(/\s+/g, ' ').trim().toUpperCase();
+      const phone = document.getElementById('f_soDienThoai').value.replace(/\D/g, '');
+      const email = document.getElementById('f_email').value.trim().toLowerCase();
+      const tinh = document.getElementById('f_tinhThanh').value.trim();
+      const diaChiChiTiet = document.getElementById('f_diaChiChiTiet').value.trim();
+
+      if (hoTen.split(/\s+/).length < 2) {
+        showPopup('Họ và tên chưa đầy đủ', 'Vui lòng nhập đầy đủ Họ và Tên có dấu tiếng Việt.');
         return;
       }
-      if (!/^[a-z0-9._%+-]+@gmail\.com$/i.test(emailRaw)) {
-        showPopup('Email chưa đúng định dạng', 'Vui lòng sử dụng địa chỉ Email có đuôi @gmail.com.');
+      if (!/^0\d{9,10}$/.test(phone)) {
+        showPopup('Số điện thoại chưa đúng', 'Số điện thoại phải có 10–11 chữ số và bắt đầu bằng số 0.');
         return;
       }
+      if (!/^[a-z0-9._%+-]+@gmail\.com$/i.test(email)) {
+        showPopup('Email chưa đúng định dạng', 'Vui lòng nhập chính xác địa chỉ Email có đuôi @gmail.com.');
+        return;
+      }
+
+      const fullAddress = diaChiChiTiet.toLowerCase().includes(tinh.toLowerCase())
+        ? diaChiChiTiet
+        : `${diaChiChiTiet}, ${tinh}`;
 
       const btn = document.getElementById('btnSubmitForm');
       btn.disabled = true;
       btn.textContent = 'Đang gửi hồ sơ...';
 
       try {
-        const res = await apiPost({
-          action: 'submitForm',
-          data: {
-            maGems: document.getElementById('f_maGems').value.trim().toUpperCase(),
-            hoTen: document.getElementById('f_hoTen').value.trim().toUpperCase(),
-            ngaySinh: document.getElementById('f_ngaySinh').value.trim(),
-            diaChi: document.getElementById('f_diaChi').value.trim(),
-            soDienThoai: phoneRaw,
-            email: emailRaw,
-            totNghiep: gradChecked.join(', '),
-            teamDaiSu: document.getElementById('f_teamDaiSu').value.trim(),
-            hoanThanh3Level: levelRadio ? levelRadio.value : '',
-            namMaySuGia: document.getElementById('f_namMay').value.trim(),
-            mayGhiDanh: document.getElementById('f_mayGhiDanh').value.trim()
-          }
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submitForm',
+            data: {
+              maGems: document.getElementById('f_maGems').value.trim().toUpperCase(),
+              hoTen,
+              ngaySinh: document.getElementById('f_ngaySinh').value.trim(),
+              diaChi: fullAddress,
+              soDienThoai: phone,
+              email,
+              totNghiep: document.getElementById('f_totNghiep').value,
+              teamDaiSu: document.getElementById('f_teamDaiSu').value.trim(),
+              hoanThanh3Level: document.getElementById('f_level').value,
+              namMaySuGia: document.getElementById('f_namMay').value.trim(),
+              mayGhiDanh: document.getElementById('f_mayGhiDanh').value.trim()
+            }
+          })
         });
-
-        if (res.ok) {
+        const data = await res.json();
+        if (data.ok) {
           document.getElementById('k04RegForm').reset();
-          showPopup('Đăng ký thành công', 'Chúc mừng ' + res.hoTen + '!\nHồ sơ Học bổng K04 của bạn đã được ghi nhận vào hệ thống chính thức.');
+          ['nameSpellHint', 'phoneStatus', 'emailStatus'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          showPopup('Đăng ký thành công', `Chúc mừng ${data.hoTen}!\nHồ sơ Học bổng Y Sĩ YHCT K04 của bạn đã được ghi nhận vào hệ thống chính thức.`);
         } else {
-          showPopup('Không thể ghi nhận', res.message || 'Vui lòng kiểm tra lại thông tin.');
+          showPopup('Không thể ghi nhận', data.message || 'Vui lòng kiểm tra lại thông tin.');
         }
       } catch (err) {
-        showPopup('Lỗi kết nối', err.message);
+        showPopup('Lỗi kết nối', 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra mạng và thử lại.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Gửi Hồ Sơ Đăng Ký Học Bổng K04';
       }
     }
 
-    async function handleAdminLogin() {
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (!pin) {
-        showPopup('Thiếu mã PIN', 'Vui lòng nhập mã PIN quản trị.');
-        return;
-      }
+    // Nạp cấu hình công khai & danh sách gợi ý Team Đại Sứ từ máy chủ (không cache localStorage)
+    async function initPublicConfig() {
+      if (CFG.PROGRAM_TITLE) document.getElementById('headerProgramTitle').textContent = CFG.PROGRAM_TITLE;
+      const apiUrl = (CFG.APPS_SCRIPT_URL || '').trim();
+      if (!apiUrl) return;
       try {
-        const res = await apiPost({ action: 'adminLogin', pin });
-        if (res.ok) {
-          ADMIN_PIN = pin;
-          document.getElementById('adminLoginBox').classList.add('hidden');
-          document.getElementById('adminDashboard').classList.remove('hidden');
-          await loadAdminData();
-        } else {
-          showPopup('Đăng nhập thất bại', res.message || 'Mã PIN không đúng.');
+        const res = await fetch(`${apiUrl}?action=getPublicConfig&_t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (data.ok) {
+          if (data.programTitle) document.getElementById('headerProgramTitle').textContent = data.programTitle;
+          if (Array.isArray(data.teamSuggestions) && data.teamSuggestions.length > 0) {
+            TEAM_SUGGESTIONS = Array.from(new Set([...TEAM_SUGGESTIONS, ...data.teamSuggestions]));
+          }
         }
-      } catch (err) {
-        showPopup('Lỗi kết nối', err.message);
-      }
+      } catch (e) {}
     }
-
-    function handleAdminLogout() {
-      ADMIN_PIN = '';
-      ALL_RECORDS = [];
-      document.getElementById('adminPinInput').value = '';
-      document.getElementById('adminDashboard').classList.add('hidden');
-      document.getElementById('adminLoginBox').classList.remove('hidden');
-    }
-
-    async function loadAdminData() {
-      try {
-        const res = await apiPost({ action: 'adminGetData', pin: ADMIN_PIN });
-        if (!res.ok) {
-          showPopup('Lỗi tải dữ liệu', res.message);
-          return;
-        }
-        ALL_RECORDS = res.records || [];
-        ALL_SOURCES = res.sources || [];
-        ALL_LOGS = res.logs || [];
-
-        if (res.masterSheetUrl) {
-          const a = document.getElementById('btnOpenMasterSheet');
-          a.href = res.masterSheetUrl;
-          a.classList.remove('hidden');
-        }
-        const canvaUrl = res.canvaTemplateUrl || CFG.CANVA_TEMPLATE_URL;
-        if (canvaUrl) {
-          const c = document.getElementById('btnOpenCanva');
-          c.href = canvaUrl;
-          c.classList.remove('hidden');
-        }
-
-        updateKpis();
-        renderRecordsTable();
-        renderSourcesTable();
-        renderLogsTable();
-      } catch (err) {
-        showPopup('Lỗi kết nối', err.message);
-      }
-    }
-
-    function updateKpis() {
-      document.getElementById('kpiTotal').textContent = ALL_RECORDS.length;
-      document.getElementById('kpiMayOk').textContent = ALL_RECORDS.filter(r => /ĐỦ|OK/i.test(r.keToanXacNhan)).length;
-      document.getElementById('kpiDatHb').textContent = ALL_RECORDS.filter(r => (r.datHocBong || '').trim() !== '').length;
-      document.getElementById('kpiCapThu').textContent = ALL_RECORDS.filter(r => (r.capThuChucMung || '').trim() !== '' || (r.daLamThu || '').trim() !== '').length;
-      document.getElementById('kpiSources').textContent = ALL_SOURCES.filter(s => s.active).length;
-    }
-
-    function renderRecordsTable() {
-      const q = removeAccents(document.getElementById('searchInput').value.trim());
-      const st = document.getElementById('filterStatus').value;
-
-      const filtered = ALL_RECORDS.filter(r => {
-        if (st === 'MAY_OK' && !/ĐỦ|OK/i.test(r.keToanXacNhan)) return false;
-        if (st === 'DAT_HB' && !(r.datHocBong || '').trim()) return false;
-        if (st === 'CHUA_THU' && ((r.capThuChucMung || '').trim() || (r.daLamThu || '').trim())) return false;
-        if (st === 'ADMIN_LOCKED' && !(r.trangThaiAdmin || '').includes('Đã khóa')) return false;
-        if (!q) return true;
-        const hay = removeAccents([r.maGems, r.hoTen, r.soDienThoai, r.email, r.teamDaiSu, r.nguonDuLieu].join(' '));
-        return hay.includes(q);
-      });
-
-      const tbody = document.getElementById('recordsTbody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-slate-500">Không có hồ sơ phù hợp. Hãy bấm "Đồng bộ ngay" để kéo dữ liệu từ file nguồn.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((r, idx) => `
-        <tr class="hover:bg-sky-50/60 transition">
-          <td class="p-3 text-slate-500">${idx + 1}</td>
-          <td class="p-3 font-mono text-xs text-[#0057B8] font-semibold">${escapeHtml(r.maGems || '-')}</td>
-          <td class="p-3 font-bold text-slate-800">${escapeHtml(r.hoTen)}</td>
-          <td class="p-3 font-mono">${escapeHtml(r.soDienThoai)}</td>
-          <td class="p-3 text-slate-600">${escapeHtml(r.teamDaiSu || '-')}</td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${/ĐỦ|OK/i.test(r.keToanXacNhan) ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${escapeHtml(r.keToanXacNhan || 'Chờ KT')}</span></td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${r.datHocBong === 'ĐẠT HỌC BỔNG' ? 'bg-emerald-600 text-white' : (r.datHocBong === 'CHƯA ĐẠT' ? 'bg-red-100 text-red-700' : (r.datHocBong ? 'bg-amber-100 text-amber-800' : 'text-slate-400'))}">${escapeHtml(r.datHocBong || '-')}</span></td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${(r.capThuChucMung === 'ĐÃ CẤP THƯ' || r.daLamThu === 'Đã làm xong') ? 'bg-teal-100 text-teal-800' : ((r.capThuChucMung || r.daLamThu) ? 'bg-sky-100 text-sky-800' : 'text-slate-400')}">${escapeHtml(r.capThuChucMung || r.daLamThu || '-')}</span></td>
-          <td class="p-3 text-xs text-slate-500">${escapeHtml(r.nguonDuLieu)}</td>
-          <td class="p-3 text-center">
-            <button onclick="openEditModal('${escapeHtml(r.recordKey)}')" class="px-3 py-1 rounded-lg bg-[#0057B8] hover:bg-[#003A80] text-white text-xs font-semibold">Sửa</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function renderSourcesTable() {
-      const tbody = document.getElementById('sourcesTbody');
-      tbody.innerHTML = ALL_SOURCES.map(s => `
-        <tr class="hover:bg-sky-50/50">
-          <td class="p-3 font-mono font-bold text-[#001F5C]">${escapeHtml(s.maNguon)}</td>
-          <td class="p-3 font-semibold">${escapeHtml(s.tenNguon)}</td>
-          <td class="p-3">${escapeHtml(s.tabName || '(Tab đầu)')}</td>
-          <td class="p-3">
-            <button onclick="toggleSource('${escapeHtml(s.maNguon)}', ${!s.active})" class="px-3 py-1 rounded-full text-xs font-bold ${s.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
-              ${s.active ? 'Đang bật' : 'Tạm tắt'}
-            </button>
-          </td>
-          <td class="p-3 text-xs text-slate-600">${escapeHtml(s.lastSync || 'Chưa chạy')}</td>
-          <td class="p-3 font-semibold">${escapeHtml(s.rowCount || '0')}</td>
-          <td class="p-3 text-xs">${escapeHtml(s.status || '-')}</td>
-        </tr>
-      `).join('');
-    }
-
-    function renderLogsTable() {
-      const tbody = document.getElementById('logsTbody');
-      if (ALL_LOGS.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-500">Chưa có lịch sử đồng bộ.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = ALL_LOGS.map(l => `
-        <tr>
-          <td class="p-3 text-xs font-mono">${escapeHtml(l.time)}</td>
-          <td class="p-3 font-bold text-xs">${escapeHtml(l.maNguon)}</td>
-          <td class="p-3 text-xs">${escapeHtml(l.action)}</td>
-          <td class="p-3 text-emerald-700 font-bold">+${escapeHtml(l.added)}</td>
-          <td class="p-3 text-sky-700 font-bold">${escapeHtml(l.updated)}</td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded text-xs font-bold ${l.result === 'THÀNH CÔNG' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${escapeHtml(l.result)}</span></td>
-          <td class="p-3 text-xs text-slate-600">${escapeHtml(l.detail)}</td>
-        </tr>
-      `).join('');
-    }
-
-    function openEditModal(recordKey) {
-      const rec = ALL_RECORDS.find(r => r.recordKey === recordKey);
-      if (!rec) return;
-      document.getElementById('edit_recordKey').value = rec.recordKey;
-      document.getElementById('edit_hoTen').value = rec.hoTen || '';
-      document.getElementById('edit_maGems').value = rec.maGems || '';
-      document.getElementById('edit_soDienThoai').value = rec.soDienThoai || '';
-      document.getElementById('edit_email').value = rec.email || '';
-      document.getElementById('edit_teamDaiSu').value = rec.teamDaiSu || '';
-      document.getElementById('edit_daLamThu').value = rec.daLamThu || '';
-      document.getElementById('edit_keToanXacNhan').value = rec.keToanXacNhan || '';
-      document.getElementById('edit_datHocBong').value = rec.datHocBong || '';
-      document.getElementById('edit_capThuChucMung').value = rec.capThuChucMung || '';
-      document.getElementById('edit_tuanCheckTriAn').value = rec.tuanCheckTriAn || '';
-      document.getElementById('edit_donHang').value = rec.donHang || '';
-      document.getElementById('edit_ghiChu').value = rec.ghiChu || '';
-      document.getElementById('editModal').classList.remove('hidden');
-    }
-
-    function closeEditModal() {
-      document.getElementById('editModal').classList.add('hidden');
-    }
-
-    async function saveAdminEdit() {
-      const recordKey = document.getElementById('edit_recordKey').value;
-      const updates = {
-        hoTen: document.getElementById('edit_hoTen').value,
-        maGems: document.getElementById('edit_maGems').value,
-        soDienThoai: document.getElementById('edit_soDienThoai').value,
-        email: document.getElementById('edit_email').value,
-        teamDaiSu: document.getElementById('edit_teamDaiSu').value,
-        daLamThu: document.getElementById('edit_daLamThu').value,
-        keToanXacNhan: document.getElementById('edit_keToanXacNhan').value,
-        datHocBong: document.getElementById('edit_datHocBong').value,
-        capThuChucMung: document.getElementById('edit_capThuChucMung').value,
-        tuanCheckTriAn: document.getElementById('edit_tuanCheckTriAn').value,
-        donHang: document.getElementById('edit_donHang').value,
-        ghiChu: document.getElementById('edit_ghiChu').value
-      };
-      try {
-        const res = await apiPost({ action: 'adminUpdateRow', pin: ADMIN_PIN, recordKey, updates });
-        closeEditModal();
-        showPopup(res.ok ? 'Đã lưu thay đổi' : 'Lỗi lưu dữ liệu', res.message);
-        if (res.ok) await loadAdminData();
-      } catch (err) {
-        showPopup('Lỗi kết nối', err.message);
-      }
-    }
-
-    async function triggerFormatSheet() {
-      showPopup('Đang định dạng...', 'Hệ thống đang áp dụng Dropdown và màu sắc phân tầng lên bảng tính quản trị...');
-      try {
-        const res = await apiPost({ action: 'adminFormatSheet', pin: ADMIN_PIN });
-        showPopup(res.ok ? 'Hoàn tất định dạng' : 'Không thành công', res.message);
-      } catch (err) {
-        showPopup('Lỗi kết nối', err.message);
-      }
-    }
-
-    async function triggerSyncNow() {
-      showPopup('Đang đồng bộ...', 'Hệ thống đang quét và sao lưu dữ liệu từ các file nguồn. Vui lòng đợi vài giây...');
-      try {
-        const res = await apiPost({ action: 'adminSyncNow', pin: ADMIN_PIN });
-        if (res.ok) {
-          const lines = (res.summary || []).map(s => s.ok
-            ? `- ${s.tenNguon || s.maNguon}: +${s.added} mới, ${s.updated} cập nhật (${s.mode})`
-            : `- ${s.maNguon}: Lỗi (${s.error})`);
-          showPopup('Đồng bộ hoàn tất', 'Thời gian: ' + res.syncedAt + '\n' + (lines.join('\n') || 'Không có thay đổi mới.'));
-          await loadAdminData();
-        } else {
-          showPopup('Đồng bộ không thành công', res.message);
-        }
-      } catch (err) {
-        showPopup('Lỗi đồng bộ', err.message);
-      }
-    }
-
-    async function handleAddSource() {
-      const source = {
-        maNguon: document.getElementById('newSrcCode').value.trim(),
-        tenNguon: document.getElementById('newSrcName').value.trim(),
-        urlOrId: document.getElementById('newSrcUrl').value.trim(),
-        tabName: document.getElementById('newSrcTab').value.trim()
-      };
-      try {
-        const res = await apiPost({ action: 'adminAddSource', pin: ADMIN_PIN, source });
-        showPopup(res.ok ? 'Đã thêm nguồn' : 'Không thể thêm', res.message);
-        if (res.ok) {
-          ['newSrcCode', 'newSrcName', 'newSrcUrl', 'newSrcTab'].forEach(id => document.getElementById(id).value = '');
-          await loadAdminData();
-        }
-      } catch (err) {
-        showPopup('Lỗi kết nối', err.message);
-      }
-    }
-
-    async function toggleSource(maNguon, active) {
-      try {
-        const res = await apiPost({ action: 'adminToggleSource', pin: ADMIN_PIN, maNguon, active });
-        if (res.ok) await loadAdminData();
-        else showPopup('Lỗi', res.message);
-      } catch (err) {
-        showPopup('Lỗi kết nối', err.message);
-      }
-    }
-
-    function exportRecordsCsv() {
-      const headers = [
-        'Timestamp', 'Đã làm thư chúc mừng', 'Mã số Gems', 'Họ và tên', 'Ngày sinh', 'Địa chỉ',
-        'Số Điện Thoại', 'Email', 'Tốt nghiệp', 'Team Đại Sứ', 'Hoàn thành 3 Level',
-        '5 máy Sứ Giả', 'Máy ghi danh HB', 'Kế Toán Xác nhận', 'ĐẠT HỌC BỔNG',
-        'CẤP THƯ CHÚC MỪNG', 'Tuần check tri ân', 'Đơn hàng', 'Ghi chú quản trị', 'Nguồn dữ liệu'
-      ];
-      const csvEscape = v => '"' + String(v || '').replace(/"/g, '""') + '"';
-      const rows = [headers.map(csvEscape).join(',')];
-      ALL_RECORDS.forEach(r => {
-        rows.push([
-          r.timestamp, r.daLamThu, r.maGems, r.hoTen, r.ngaySinh, r.diaChi,
-          r.soDienThoai, r.email, r.totNghiep, r.teamDaiSu, r.hoanThanh3Level,
-          r.namMaySuGia, r.mayGhiDanh, r.keToanXacNhan, r.datHocBong,
-          r.capThuChucMung, r.tuanCheckTriAn, r.donHang, r.ghiChu, r.nguonDuLieu
-        ].map(csvEscape).join(','));
-      });
-      // Thêm BOM UTF-8 (\uFEFF) để Excel & Canva Bulk Create không bị lỗi font tiếng Việt
-      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'DanhSach_HocBong_K04_Master.csv';
-      a.click();
-    }
-
-    function escapeHtml(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    // Khởi tạo tiêu đề từ config.js
-    if (CFG.PROGRAM_TITLE) {
-      document.getElementById('headerProgramTitle').textContent = CFG.PROGRAM_TITLE;
-    }
+    initPublicConfig();
   </script>
 </body>
 </html>
