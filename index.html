@@ -50,7 +50,6 @@
       100% { transform: translate3d(-2%, 1.5%, 0) scale(1.01); }
     }
 
-    /* Giọt nước / Bọt khí Hydrogen 3D nổi trong suốt */
     .bubble-3d {
       position: absolute;
       bottom: -120px;
@@ -75,7 +74,6 @@
       100% { transform: translateY(-120vh) translateX(-14px) scale(0.95); opacity: 0; }
     }
 
-    /* Sóng nước tinh khiết 3D đa tầng ở đáy trang */
     .water-waves {
       position: absolute;
       bottom: 0;
@@ -113,7 +111,7 @@
       text-wrap: balance;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.91);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid rgba(0, 152, 235, 0.28);
@@ -131,9 +129,7 @@
       border: 1.5px solid #93C5FD;
       transition: all 0.18s ease;
     }
-    .gems-input::placeholder {
-      color: #6096C8;
-    }
+    .gems-input::placeholder { color: #6096C8; }
     .gems-input:focus {
       border-color: #0077E6;
       box-shadow: 0 0 0 4px rgba(0, 152, 235, 0.20);
@@ -144,19 +140,14 @@
       box-shadow: 0 5px 0 #00235A, 0 12px 26px rgba(0, 102, 204, 0.36);
       transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
     }
-    .btn-ocean-3d:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
+    .btn-ocean-3d:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-ocean-3d:active {
       transform: translateY(2px);
       box-shadow: 0 2px 0 #00235A, 0 6px 14px rgba(0, 102, 204, 0.28);
     }
     .suggest-dropdown {
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 100%;
+      left: 0; right: 0; top: 100%;
       margin-top: 4px;
       background: #FFFFFF;
       border: 1.5px solid #38BDF8;
@@ -174,10 +165,7 @@
       cursor: pointer;
       transition: background 0.12s ease;
     }
-    .suggest-item:hover {
-      background: #E0F2FE;
-      color: #0057B8;
-    }
+    .suggest-item:hover { background: #E0F2FE; color: #0057B8; }
     h1, h2, h3 { text-wrap: balance; }
     p { text-wrap: pretty; }
   </style>
@@ -236,7 +224,7 @@
           Đăng Ký Danh Sách Chính Thức Học Bổng K04
         </h2>
         <p class="text-sm md:text-base text-[#004494] font-medium mt-2">
-          Điền đầy đủ thông tin chuẩn xác để Ban Tổ Chức xét duyệt hồ sơ và cấp Thư chúc mừng Học bổng Y Sĩ YHCT.
+          Điền đầy đủ thông tin chuẩn xác để hệ thống tự động đối chiếu kết quả thi 3 Level và xét duyệt Thư chúc mừng.
         </p>
       </div>
 
@@ -270,7 +258,7 @@
           <div>
             <label for="f_soDienThoai" class="block text-sm gems-label mb-1.5">Số Điện Thoại <span class="text-red-500">*</span></label>
             <input type="tel" id="f_soDienThoai" required placeholder="09xxxxxxxx"
-              oninput="validatePhoneLive()"
+              oninput="validatePhoneLive(); scheduleAutoExamCheck();"
               class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold" />
             <p id="phoneStatus" class="text-xs mt-1 font-semibold hidden"></p>
           </div>
@@ -278,9 +266,59 @@
           <div>
             <label for="f_email" class="block text-sm gems-label mb-1.5">Email (@gmail.com) <span class="text-red-500">*</span></label>
             <input type="email" id="f_email" required placeholder="tenban@gmail.com"
-              oninput="validateEmailLive()"
+              oninput="validateEmailLive(); scheduleAutoExamCheck();"
               class="w-full px-4 py-2.5 rounded-xl gems-input font-medium" />
             <p id="emailStatus" class="text-xs mt-1 font-semibold hidden"></p>
+          </div>
+        </div>
+
+        <!-- BƯỚC KIỂM TRA TỰ ĐỘNG KẾT QUẢ THI 3 LEVEL VIỆN NGHIÊN CỨU YHSS -->
+        <div class="rounded-2xl bg-gradient-to-br from-sky-50/95 via-white to-blue-50/95 border-2 border-sky-300/80 p-4 md:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm md:text-base font-extrabold text-[#004099]">
+                Tự Động Kiểm Tra Kết Quả Thi 3 Level (Viện Nghiên Cứu YHSS)
+              </h3>
+              <p class="text-xs text-[#0057B8] mt-0.5">
+                Hệ thống tự đối chiếu theo Số điện thoại hoặc Email (@gmail.com) từ dữ liệu kết quả thi Level 1, 2, 3.
+              </p>
+            </div>
+            <button type="button" id="btnCheckExam" onclick="runExamProgressCheck(false)"
+              class="px-4 py-2 rounded-xl bg-[#0057B8] hover:bg-[#003B8E] text-white text-xs md:text-sm font-bold shadow transition cursor-pointer">
+              Kiểm tra kết quả thi 3 Level
+            </button>
+          </div>
+
+          <div id="examCheckBanner" class="hidden mt-3 text-xs font-bold px-3.5 py-2 rounded-xl"></div>
+
+          <div id="examLevelCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+            <div id="cardL1" class="rounded-xl border border-sky-200 bg-white/90 p-3 text-xs">
+              <div class="font-extrabold text-[#004099]">LEVEL 1</div>
+              <div class="text-slate-500 mt-1">Nhập SĐT hoặc Email để kiểm tra</div>
+            </div>
+            <div id="cardL2" class="rounded-xl border border-sky-200 bg-white/90 p-3 text-xs">
+              <div class="font-extrabold text-[#004099]">LEVEL 2</div>
+              <div class="text-slate-500 mt-1">Nhập SĐT hoặc Email để kiểm tra</div>
+            </div>
+            <div id="cardL3" class="rounded-xl border border-sky-200 bg-white/90 p-3 text-xs">
+              <div class="font-extrabold text-[#004099]">LEVEL 3</div>
+              <div class="text-slate-500 mt-1">Nhập SĐT hoặc Email để kiểm tra</div>
+            </div>
+          </div>
+
+          <!-- Dropdown 3 Level tự động chọn theo kết quả kiểm tra -->
+          <div class="mt-4">
+            <label for="f_level" class="block text-sm gems-label mb-1.5">
+              Bạn đã hoàn thành học và thi đạt 3 level chương trình đào tạo của Viện Nghiên Cứu YHSS chưa? <span class="text-red-500">*</span>
+            </label>
+            <select id="f_level" required class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold cursor-pointer">
+              <option value="">-- Chọn hoặc để hệ thống tự động điền sau khi kiểm tra --</option>
+              <option value="Đã hoàn thành level 1, 2, 3">Đã hoàn thành level 1, 2, 3</option>
+              <option value="Mới hoàn thành Level 1, Mới hoàn thành Level 2">Mới hoàn thành Level 1 và Level 2</option>
+              <option value="Mới hoàn thành Level 2">Mới hoàn thành Level 2</option>
+              <option value="Mới hoàn thành Level 1">Mới hoàn thành Level 1</option>
+              <option value="Chưa hoàn thành Level nào">Chưa hoàn thành Level nào</option>
+            </select>
           </div>
         </div>
 
@@ -322,21 +360,6 @@
               class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold" />
             <div id="teamSuggestBox" class="suggest-dropdown hidden"></div>
           </div>
-        </div>
-
-        <!-- Dòng 5: Dropdown 3 Level Viện Nghiên Cứu YHSS -->
-        <div>
-          <label for="f_level" class="block text-sm gems-label mb-1.5">
-            Bạn đã hoàn thành học và thi đạt 3 level chương trình đào tạo của Viện Nghiên Cứu YHSS chưa? <span class="text-red-500">*</span>
-          </label>
-          <select id="f_level" required class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold cursor-pointer">
-            <option value="">-- Chọn tiến độ hoàn thành 3 Level --</option>
-            <option value="Đã hoàn thành level 1, 2, 3">Đã hoàn thành level 1, 2, 3</option>
-            <option value="Mới hoàn thành Level 1, Mới hoàn thành Level 2">Mới hoàn thành Level 1 và Level 2</option>
-            <option value="Mới hoàn thành Level 2">Mới hoàn thành Level 2</option>
-            <option value="Mới hoàn thành Level 1">Mới hoàn thành Level 1</option>
-            <option value="Chưa hoàn thành Level nào">Chưa hoàn thành Level nào</option>
-          </select>
         </div>
 
         <!-- Dòng 6: 5 máy đủ điều kiện Sứ Giả -->
@@ -394,6 +417,8 @@
 
   <script>
     const CFG = window.GEMS_K04_CONFIG || {};
+    let examCheckTimer = null;
+    let lastCheckedKey = '';
 
     // Danh sách chuẩn 63 Tỉnh / Thành phố cũ Việt Nam kèm từ khóa viết tắt
     const VIETNAM_63_PROVINCES = [
@@ -474,7 +499,6 @@
       'Thuyền Vân'
     ];
 
-    // Từ điển gợi ý chính tả tiếng Việt phổ biến cho Họ & Tên đệm
     const VN_NAME_DICT = {
       'NGUYEN': 'NGUYỄN', 'TRAN': 'TRẦN', 'PHAM': 'PHẠM', 'HOANG': 'HOÀNG',
       'HUYNH': 'HUỲNH', 'PHAN': 'PHAN', 'VU': 'VŨ', 'VO': 'VÕ', 'DANG': 'ĐẶNG',
@@ -488,18 +512,146 @@
     function removeAccents(str) {
       return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
     }
-
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
     function showPopup(title, message) {
       document.getElementById('popupTitle').textContent = title;
       document.getElementById('popupMessage').textContent = message;
       document.getElementById('centerPopup').classList.remove('hidden');
     }
+    function closePopup() { document.getElementById('centerPopup').classList.add('hidden'); }
 
-    function closePopup() {
-      document.getElementById('centerPopup').classList.add('hidden');
+    // ==================== KIỂM TRA TỰ ĐỘNG KẾT QUẢ THI 3 LEVEL ====================
+    function scheduleAutoExamCheck() {
+      clearTimeout(examCheckTimer);
+      const phone = document.getElementById('f_soDienThoai').value.replace(/\D/g, '');
+      const email = document.getElementById('f_email').value.trim().toLowerCase();
+      const phoneOk = /^0\d{9,10}$/.test(phone);
+      const emailOk = /^[a-z0-9._%+-]+@gmail\.com$/i.test(email);
+      if (!phoneOk && !emailOk) return;
+      const key = `${phone}|${email}`;
+      if (key === lastCheckedKey) return;
+      examCheckTimer = setTimeout(() => runExamProgressCheck(true), 700);
     }
 
-    // Tự động viết IN HOA Họ và tên + đề xuất kiểm tra chính tả tiếng Việt
+    function renderSingleLevelCard(elId, title, lvl) {
+      const el = document.getElementById(elId);
+      if (lvl && lvl.passed) {
+        el.className = 'rounded-xl border-2 border-emerald-300 bg-emerald-50/90 p-3 text-xs';
+        const certHtml = lvl.certNo ? `<span class="ml-1 text-emerald-700 font-semibold">(CN: ${escapeHtml(lvl.certNo)})</span>` : '';
+        const pdfHtml = lvl.pdfUrl
+          ? `<a href="${escapeHtml(lvl.pdfUrl)}" target="_blank" rel="noopener" class="inline-block mt-1.5 text-[#0057B8] hover:underline font-bold">Xem chứng nhận PDF</a>`
+          : '';
+        el.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-800">${title}</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[11px]">ĐẠT ${escapeHtml(lvl.score || '')}</span>
+          </div>
+          <div class="text-emerald-800 mt-1">Ngày đạt: ${escapeHtml(lvl.date || 'Đã ghi nhận')}${certHtml}</div>
+          ${pdfHtml}
+        `;
+      } else {
+        el.className = 'rounded-xl border border-slate-200 bg-slate-50/90 p-3 text-xs';
+        el.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-600">${title}</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold text-[11px]">Chưa thấy</span>
+          </div>
+          <div class="text-slate-500 mt-1">Chưa ghi nhận kết quả thi đạt</div>
+        `;
+      }
+    }
+
+    async function runExamProgressCheck(isAuto) {
+      const apiUrl = (CFG.APPS_SCRIPT_URL || '').trim();
+      const phone = document.getElementById('f_soDienThoai').value.replace(/\D/g, '');
+      const email = document.getElementById('f_email').value.trim().toLowerCase();
+      const maGems = document.getElementById('f_maGems').value.trim().toUpperCase();
+
+      if (!phone && !email && !maGems) {
+        if (!isAuto) showPopup('Thiếu thông tin tra cứu', 'Vui lòng nhập Số điện thoại hoặc Email (@gmail.com) trước khi kiểm tra kết quả thi 3 Level.');
+        return;
+      }
+      if (!apiUrl) {
+        if (!isAuto) showPopup('Chưa kết nối máy chủ', 'Hệ thống đang hoàn tất kết nối dữ liệu. Vui lòng thử lại sau ít phút.');
+        return;
+      }
+
+      lastCheckedKey = `${phone}|${email}`;
+      const btn = document.getElementById('btnCheckExam');
+      const banner = document.getElementById('examCheckBanner');
+      btn.disabled = true;
+      btn.textContent = 'Đang đối chiếu...';
+      banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-sky-100 text-[#004099]';
+      banner.textContent = 'Đang kiểm tra kết quả thi từ dữ liệu chính thức Level 1, 2, 3 của Viện Nghiên Cứu YHSS...';
+
+      try {
+        const qs = new URLSearchParams({
+          action: 'checkExamProgress',
+          phone, email, maGems,
+          _t: String(Date.now())
+        });
+        const res = await fetch(`${apiUrl}?${qs.toString()}`, { cache: 'no-store' });
+        const data = await res.json();
+
+        if (!data.ok) {
+          banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-red-50 text-red-700';
+          banner.textContent = data.message || 'Không thể kiểm tra kết quả thi lúc này.';
+          return;
+        }
+
+        renderSingleLevelCard('cardL1', 'LEVEL 1', data.levels && data.levels.L1);
+        renderSingleLevelCard('cardL2', 'LEVEL 2', data.levels && data.levels.L2);
+        renderSingleLevelCard('cardL3', 'LEVEL 3', data.levels && data.levels.L3);
+
+        if (data.suggestedDropdown) {
+          document.getElementById('f_level').value = data.suggestedDropdown;
+        }
+
+        // Tự động điền Họ tên / Email / SĐT / Mã GEMS nếu ô còn trống và tìm thấy trong hồ sơ thi
+        if (data.autoFill) {
+          const nameInput = document.getElementById('f_hoTen');
+          if (!nameInput.value.trim() && data.autoFill.hoTen) {
+            nameInput.value = data.autoFill.hoTen;
+            handleFullNameInput(nameInput);
+          }
+          const emailInput = document.getElementById('f_email');
+          if (!emailInput.value.trim() && data.autoFill.email && /@gmail\.com$/i.test(data.autoFill.email)) {
+            emailInput.value = data.autoFill.email;
+            validateEmailLive();
+          }
+          const phoneInput = document.getElementById('f_soDienThoai');
+          if (!phoneInput.value.trim() && data.autoFill.soDienThoai) {
+            phoneInput.value = data.autoFill.soDienThoai;
+            validatePhoneLive();
+          }
+          const gemsInput = document.getElementById('f_maGems');
+          if (!gemsInput.value.trim() && data.autoFill.maGems) {
+            gemsInput.value = data.autoFill.maGems;
+          }
+        }
+
+        if (data.passedCount === 3) {
+          banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300';
+          banner.textContent = 'Xác thực thành công: ĐẠT ĐỦ 3 LEVEL (L1 - L2 - L3). Hệ thống đã tự động chọn tiến độ bên dưới.';
+        } else if (data.passedCount > 0) {
+          banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-sky-100 text-[#004099] border border-sky-300';
+          banner.textContent = `Kết quả đối chiếu: ${data.statusLabel} (${data.summaryText}). Hệ thống đã tự động chọn tiến độ tương ứng.`;
+        } else {
+          banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
+          banner.textContent = 'Chưa tìm thấy kết quả thi khớp với SĐT hoặc Email này. Bạn vẫn có thể chọn thủ công nếu đã thi bằng email/SĐT khác.';
+        }
+      } catch (err) {
+        banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-red-50 text-red-700';
+        banner.textContent = 'Không thể kết nối máy chủ kiểm tra kết quả thi. Vui lòng thử lại hoặc chọn thủ công bên dưới.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kiểm tra kết quả thi 3 Level';
+      }
+    }
+
+    // ==================== CHUẨN HÓA HỌ TÊN, SĐT, EMAIL, 63 TỈNH THÀNH ====================
     function handleFullNameInput(input) {
       const pos = input.selectionStart;
       input.value = input.value.toUpperCase();
@@ -507,25 +659,16 @@
 
       const val = input.value.trim();
       const hintEl = document.getElementById('nameSpellHint');
-      if (!val) {
-        hintEl.classList.add('hidden');
-        return;
-      }
+      if (!val) { hintEl.classList.add('hidden'); return; }
 
       const words = val.split(/\s+/);
       const hasDiacritic = /[À-ỸĐ]/.test(val);
-      let suggested = words.map(w => VN_NAME_DICT[w] || w).join(' ');
+      const suggested = words.map(w => VN_NAME_DICT[w] || w).join(' ');
       const msgs = [];
 
-      if (words.length < 2) {
-        msgs.push('Cần nhập đầy đủ cả Họ và Tên (ít nhất 2 từ).');
-      }
-      if (!hasDiacritic && val.length >= 4) {
-        msgs.push('Chưa thấy dấu tiếng Việt. Vui lòng gõ đầy đủ dấu để in chuẩn trên Thư chúc mừng.');
-      }
-      if (/\s{2,}/.test(input.value)) {
-        msgs.push('Có khoảng trắng thừa giữa các từ.');
-      }
+      if (words.length < 2) msgs.push('Cần nhập đầy đủ cả Họ và Tên (ít nhất 2 từ).');
+      if (!hasDiacritic && val.length >= 4) msgs.push('Chưa thấy dấu tiếng Việt. Vui lòng gõ đầy đủ dấu để in chuẩn trên Thư chúc mừng.');
+      if (/\s{2,}/.test(input.value)) msgs.push('Có khoảng trắng thừa giữa các từ.');
 
       if (suggested !== val || msgs.length > 0) {
         let html = msgs.join(' ');
@@ -574,41 +717,31 @@
       }
     }
 
-    // Tự động gợi ý 63 Tỉnh / Thành phố cũ
     function showProvinceSuggestions(query) {
       const box = document.getElementById('provinceSuggestBox');
       const q = removeAccents(query.trim());
       const matches = VIETNAM_63_PROVINCES.filter(p => !q || removeAccents(p.name).includes(q) || p.aliases.includes(q)).slice(0, 12);
-      if (matches.length === 0) {
-        box.classList.add('hidden');
-        return;
-      }
+      if (matches.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = matches.map(p =>
         `<div class="suggest-item" onmousedown="selectProvince('${p.name.replace(/'/g, "\\'")}')">${p.name}</div>`
       ).join('');
       box.classList.remove('hidden');
     }
-
     function selectProvince(name) {
       document.getElementById('f_tinhThanh').value = name;
       document.getElementById('provinceSuggestBox').classList.add('hidden');
     }
 
-    // Tự động gợi ý Team Tổng Đại Sứ / Đại Sứ
     function showTeamSuggestions(query) {
       const box = document.getElementById('teamSuggestBox');
       const q = removeAccents(query.trim());
       const matches = TEAM_SUGGESTIONS.filter(t => !q || removeAccents(t).includes(q)).slice(0, 10);
-      if (matches.length === 0) {
-        box.classList.add('hidden');
-        return;
-      }
+      if (matches.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = matches.map(t =>
         `<div class="suggest-item" onmousedown="selectTeam('${t.replace(/'/g, "\\'")}')">${t}</div>`
       ).join('');
       box.classList.remove('hidden');
     }
-
     function selectTeam(name) {
       document.getElementById('f_teamDaiSu').value = name;
       document.getElementById('teamSuggestBox').classList.add('hidden');
@@ -656,7 +789,7 @@
 
       const btn = document.getElementById('btnSubmitForm');
       btn.disabled = true;
-      btn.textContent = 'Đang gửi hồ sơ...';
+      btn.textContent = 'Đang đối chiếu & gửi hồ sơ...';
 
       try {
         const res = await fetch(apiUrl, {
@@ -682,8 +815,10 @@
         const data = await res.json();
         if (data.ok) {
           document.getElementById('k04RegForm').reset();
-          ['nameSpellHint', 'phoneStatus', 'emailStatus'].forEach(id => document.getElementById(id).classList.add('hidden'));
-          showPopup('Đăng ký thành công', `Chúc mừng ${data.hoTen}!\nHồ sơ Học bổng Y Sĩ YHCT K04 của bạn đã được ghi nhận vào hệ thống chính thức.`);
+          lastCheckedKey = '';
+          ['nameSpellHint', 'phoneStatus', 'emailStatus', 'examCheckBanner'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          const examLine = data.examStatusLabel ? `\n\nĐối chiếu 3 Level: ${data.examStatusLabel}\n(${data.examSummary || ''})` : '';
+          showPopup('Đăng ký thành công', `Chúc mừng ${data.hoTen}!\nHồ sơ Học bổng Y Sĩ YHCT K04 của bạn đã được ghi nhận vào hệ thống chính thức.${examLine}`);
         } else {
           showPopup('Không thể ghi nhận', data.message || 'Vui lòng kiểm tra lại thông tin.');
         }
@@ -695,7 +830,6 @@
       }
     }
 
-    // Nạp cấu hình công khai & danh sách gợi ý Team Đại Sứ từ máy chủ (không cache localStorage)
     async function initPublicConfig() {
       if (CFG.PROGRAM_TITLE) document.getElementById('headerProgramTitle').textContent = CFG.PROGRAM_TITLE;
       const apiUrl = (CFG.APPS_SCRIPT_URL || '').trim();

@@ -51,7 +51,7 @@
         <h1 class="program-title-glow text-lg md:text-xl font-extrabold tracking-wide uppercase text-white">
           Cổng Quản Trị Học Bổng K04
         </h1>
-        <p class="text-xs text-sky-100 mt-0.5">Đồng bộ tự động, xét duyệt hồ sơ &amp; định dạng màu sắc</p>
+        <p class="text-xs text-sky-100 mt-0.5">Đồng bộ tự động, đối chiếu thi 3 Level &amp; định dạng màu sắc</p>
       </div>
       <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="flex items-center justify-center md:justify-end gap-2.5">
         <span class="font-extrabold text-xs md:text-sm tracking-wide uppercase text-right">Viện Nghiên Cứu Y Học Sự Sống</span>
@@ -64,7 +64,7 @@
     <!-- Khung đăng nhập PIN -->
     <div id="adminLoginBox" class="max-w-md mx-auto glass-card rounded-3xl p-7 text-center mt-8">
       <h2 class="text-2xl font-extrabold text-[#0057B8]">Xác Thực Quản Trị Viên</h2>
-      <p class="text-sm text-[#004494] mt-1.5 mb-5">Nhập mã PIN quản trị để mở bảng điều khiển tổng hợp và đồng bộ tự động.</p>
+      <p class="text-sm text-[#004494] mt-1.5 mb-5">Nhập mã PIN quản trị để mở bảng điều khiển tổng hợp, đối chiếu kết quả thi 3 Level và đồng bộ tự động.</p>
       <input type="password" id="adminPinInput" placeholder="Nhập mã PIN quản trị"
         onkeydown="if(event.key==='Enter') handleAdminLogin()"
         class="w-full px-4 py-3 rounded-xl border-2 border-sky-300 text-center tracking-widest text-base text-[#002D72] font-bold focus:border-[#0057B8] outline-none mb-4" />
@@ -84,8 +84,11 @@
           <p class="text-xs text-[#004494] mt-0.5">Mọi chỉnh sửa tại đây được khóa bảo vệ, không bị ghi đè khi chạy đồng bộ tự động.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="triggerSyncNow()" class="btn-ocean-3d text-white font-semibold px-5 py-2.5 rounded-xl text-sm">
+          <button onclick="triggerSyncNow()" class="btn-ocean-3d text-white font-semibold px-4 py-2.5 rounded-xl text-sm">
             Đồng bộ ngay
+          </button>
+          <button onclick="triggerVerifyAllExams()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+            Đối chiếu thi 3 Level
           </button>
           <button onclick="triggerFormatSheet()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
             Định dạng bảng màu
@@ -105,26 +108,30 @@
         </div>
       </div>
 
-      <!-- KPI -->
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <!-- KPI 6 ô -->
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-3.5">
         <div class="glass-card rounded-xl p-4 text-center">
-          <div class="text-xs font-bold text-[#0057B8] uppercase">Tổng hồ sơ</div>
+          <div class="text-[11px] font-bold text-[#0057B8] uppercase">Tổng hồ sơ</div>
           <div id="kpiTotal" class="text-2xl font-extrabold text-[#001F5C] mt-1">0</div>
         </div>
         <div class="glass-card rounded-xl p-4 text-center">
-          <div class="text-xs font-bold text-emerald-700 uppercase">Đủ ĐK máy</div>
+          <div class="text-[11px] font-bold text-teal-700 uppercase">Đạt đủ 3 Level</div>
+          <div id="kpiExam3" class="text-2xl font-extrabold text-teal-600 mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="text-[11px] font-bold text-emerald-700 uppercase">Đủ ĐK máy</div>
           <div id="kpiMayOk" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
         </div>
         <div class="glass-card rounded-xl p-4 text-center">
-          <div class="text-xs font-bold text-[#0057B8] uppercase">Đạt học bổng</div>
+          <div class="text-[11px] font-bold text-[#0057B8] uppercase">Đạt học bổng</div>
           <div id="kpiDatHb" class="text-2xl font-extrabold text-[#0057B8] mt-1">0</div>
         </div>
         <div class="glass-card rounded-xl p-4 text-center">
-          <div class="text-xs font-bold text-amber-700 uppercase">Đã cấp thư</div>
+          <div class="text-[11px] font-bold text-amber-700 uppercase">Đã cấp thư</div>
           <div id="kpiCapThu" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
         </div>
-        <div class="glass-card rounded-xl p-4 text-center col-span-2 md:col-span-1">
-          <div class="text-xs font-bold text-indigo-700 uppercase">Nguồn đang bật</div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="text-[11px] font-bold text-indigo-700 uppercase">Nguồn đang bật</div>
           <div id="kpiSources" class="text-2xl font-extrabold text-indigo-600 mt-1">0</div>
         </div>
       </div>
@@ -145,10 +152,13 @@
       <!-- SUB-TAB 1: HỒ SƠ -->
       <div id="subRecords" class="glass-card rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center gap-3">
-          <input type="text" id="searchInput" oninput="renderRecordsTable()" placeholder="Tìm theo họ tên, SĐT, mã GEMS, team Đại sứ..."
+          <input type="text" id="searchInput" oninput="renderRecordsTable()" placeholder="Tìm theo họ tên, SĐT, mã GEMS, team Đại sứ, điểm thi..."
             class="flex-1 min-w-[240px] px-4 py-2.5 rounded-xl border border-sky-300 text-[#002D72] focus:border-[#0057B8] outline-none text-sm" />
           <select id="filterStatus" onchange="renderRecordsTable()" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm text-[#002D72] font-semibold bg-white">
             <option value="ALL">Tất cả trạng thái</option>
+            <option value="EXAM_ALL3">Đối chiếu: Đạt đủ 3 Level (L1-L2-L3)</option>
+            <option value="EXAM_L12">Đối chiếu: Đạt Level 1 &amp; 2 (Thiếu L3)</option>
+            <option value="EXAM_NONE">Đối chiếu: Chưa có kết quả thi</option>
             <option value="MAY_OK">Kế toán xác nhận Đủ ĐK / OK</option>
             <option value="DAT_HB">Đã đạt học bổng</option>
             <option value="CHUA_THU">Chưa làm thư chúc mừng</option>
@@ -164,11 +174,11 @@
                 <th class="p-3 whitespace-nowrap">Mã GEMS</th>
                 <th class="p-3 whitespace-nowrap">Họ và tên</th>
                 <th class="p-3 whitespace-nowrap">SĐT</th>
+                <th class="p-3 whitespace-nowrap">Đối chiếu 3 Level</th>
                 <th class="p-3 whitespace-nowrap">Team Đại Sứ</th>
                 <th class="p-3 whitespace-nowrap">Kế Toán Máy</th>
                 <th class="p-3 whitespace-nowrap">Đạt HB</th>
                 <th class="p-3 whitespace-nowrap">Thư Chúc Mừng</th>
-                <th class="p-3 whitespace-nowrap">Nguồn</th>
                 <th class="p-3 text-center whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
@@ -264,6 +274,20 @@
         <div>
           <label class="font-bold text-[#004099]">Team Tổng Đại Sứ / Đại Sứ</label>
           <input id="edit_teamDaiSu" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300" />
+        </div>
+        <div>
+          <label class="font-bold text-[#004099]">Kết quả đối chiếu 3 Level</label>
+          <select id="edit_ketQuaDoiChieu3Level" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 bg-white font-semibold">
+            <option value="ĐẠT ĐỦ 3 LEVEL (L1-L2-L3)">ĐẠT ĐỦ 3 LEVEL (L1-L2-L3)</option>
+            <option value="ĐẠT LEVEL 1 & 2 (THIẾU L3)">ĐẠT LEVEL 1 &amp; 2 (THIẾU L3)</option>
+            <option value="MỚI ĐẠT LEVEL 1">MỚI ĐẠT LEVEL 1</option>
+            <option value="ĐẠT KHÔNG LIÊN TỤC">ĐẠT KHÔNG LIÊN TỤC</option>
+            <option value="CHƯA CÓ KẾT QUẢ THI">CHƯA CÓ KẾT QUẢ THI</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="font-bold text-[#004099]">Chi tiết điểm &amp; Số chứng nhận 3 Level</label>
+          <input id="edit_chiTietDiem3Level" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 text-xs bg-sky-50/60" />
         </div>
         <div>
           <label class="font-bold text-[#004099]">Đã làm thư chúc mừng</label>
@@ -411,22 +435,34 @@
 
     function updateKpis() {
       document.getElementById('kpiTotal').textContent = ALL_RECORDS.length;
+      document.getElementById('kpiExam3').textContent = ALL_RECORDS.filter(r => r.ketQuaDoiChieu3Level === 'ĐẠT ĐỦ 3 LEVEL (L1-L2-L3)').length;
       document.getElementById('kpiMayOk').textContent = ALL_RECORDS.filter(r => /ĐỦ|OK/i.test(r.keToanXacNhan)).length;
       document.getElementById('kpiDatHb').textContent = ALL_RECORDS.filter(r => r.datHocBong === 'ĐẠT HỌC BỔNG').length;
       document.getElementById('kpiCapThu').textContent = ALL_RECORDS.filter(r => r.capThuChucMung === 'ĐÃ CẤP THƯ' || r.daLamThu === 'Đã làm xong').length;
       document.getElementById('kpiSources').textContent = ALL_SOURCES.filter(s => s.active).length;
     }
 
+    function examBadgeClass(st) {
+      if (st === 'ĐẠT ĐỦ 3 LEVEL (L1-L2-L3)') return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+      if (st === 'ĐẠT LEVEL 1 & 2 (THIẾU L3)') return 'bg-sky-100 text-blue-800 border border-sky-300';
+      if (st === 'MỚI ĐẠT LEVEL 1') return 'bg-amber-100 text-amber-800 border border-amber-300';
+      if (st === 'ĐẠT KHÔNG LIÊN TỤC') return 'bg-violet-100 text-violet-800 border border-violet-300';
+      return 'bg-slate-100 text-slate-600';
+    }
+
     function renderRecordsTable() {
       const q = removeAccents(document.getElementById('searchInput').value.trim());
       const st = document.getElementById('filterStatus').value;
       const filtered = ALL_RECORDS.filter(r => {
+        if (st === 'EXAM_ALL3' && r.ketQuaDoiChieu3Level !== 'ĐẠT ĐỦ 3 LEVEL (L1-L2-L3)') return false;
+        if (st === 'EXAM_L12' && r.ketQuaDoiChieu3Level !== 'ĐẠT LEVEL 1 & 2 (THIẾU L3)') return false;
+        if (st === 'EXAM_NONE' && r.ketQuaDoiChieu3Level !== 'CHƯA CÓ KẾT QUẢ THI') return false;
         if (st === 'MAY_OK' && !/ĐỦ|OK/i.test(r.keToanXacNhan)) return false;
         if (st === 'DAT_HB' && r.datHocBong !== 'ĐẠT HỌC BỔNG') return false;
         if (st === 'CHUA_THU' && (r.capThuChucMung === 'ĐÃ CẤP THƯ' || r.daLamThu === 'Đã làm xong')) return false;
         if (st === 'ADMIN_LOCKED' && !(r.trangThaiAdmin || '').includes('Đã khóa')) return false;
         if (!q) return true;
-        return removeAccents([r.maGems, r.hoTen, r.soDienThoai, r.email, r.teamDaiSu, r.nguonDuLieu].join(' ')).includes(q);
+        return removeAccents([r.maGems, r.hoTen, r.soDienThoai, r.email, r.teamDaiSu, r.ketQuaDoiChieu3Level, r.chiTietDiem3Level].join(' ')).includes(q);
       });
 
       const tbody = document.getElementById('recordsTbody');
@@ -440,11 +476,14 @@
           <td class="p-3 font-mono text-xs text-[#0057B8] font-bold">${escapeHtml(r.maGems || '-')}</td>
           <td class="p-3 font-bold text-[#002D72]">${escapeHtml(r.hoTen)}</td>
           <td class="p-3 font-mono">${escapeHtml(r.soDienThoai)}</td>
+          <td class="p-3">
+            <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${examBadgeClass(r.ketQuaDoiChieu3Level)}">${escapeHtml(r.ketQuaDoiChieu3Level || 'CHƯA CÓ KẾT QUẢ THI')}</span>
+            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(r.chiTietDiem3Level || '')}</div>
+          </td>
           <td class="p-3 text-[#004494]">${escapeHtml(r.teamDaiSu || '-')}</td>
           <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${/ĐỦ|OK/i.test(r.keToanXacNhan) ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800'}">${escapeHtml(r.keToanXacNhan || 'Chờ KT')}</span></td>
           <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${r.datHocBong === 'ĐẠT HỌC BỔNG' ? 'bg-emerald-600 text-white' : (r.datHocBong === 'CHƯA ĐẠT' ? 'bg-red-100 text-red-700' : (r.datHocBong ? 'bg-amber-100 text-amber-800' : 'text-slate-400'))}">${escapeHtml(r.datHocBong || '-')}</span></td>
           <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${(r.capThuChucMung === 'ĐÃ CẤP THƯ' || r.daLamThu === 'Đã làm xong') ? 'bg-teal-100 text-teal-800' : ((r.capThuChucMung || r.daLamThu) ? 'bg-sky-100 text-sky-800' : 'text-slate-400')}">${escapeHtml(r.capThuChucMung || r.daLamThu || '-')}</span></td>
-          <td class="p-3 text-xs text-slate-500">${escapeHtml(r.nguonDuLieu)}</td>
           <td class="p-3 text-center"><button onclick="openEditModal('${escapeHtml(r.recordKey)}')" class="px-3 py-1 rounded-lg bg-[#0057B8] hover:bg-[#003B8E] text-white text-xs font-semibold">Sửa</button></td>
         </tr>
       `).join('');
@@ -488,6 +527,8 @@
       document.getElementById('edit_soDienThoai').value = rec.soDienThoai || '';
       document.getElementById('edit_email').value = rec.email || '';
       document.getElementById('edit_teamDaiSu').value = rec.teamDaiSu || '';
+      document.getElementById('edit_ketQuaDoiChieu3Level').value = rec.ketQuaDoiChieu3Level || 'CHƯA CÓ KẾT QUẢ THI';
+      document.getElementById('edit_chiTietDiem3Level').value = rec.chiTietDiem3Level || '';
       document.getElementById('edit_daLamThu').value = rec.daLamThu || '';
       document.getElementById('edit_keToanXacNhan').value = rec.keToanXacNhan || '';
       document.getElementById('edit_datHocBong').value = rec.datHocBong || '';
@@ -507,6 +548,8 @@
         soDienThoai: document.getElementById('edit_soDienThoai').value,
         email: document.getElementById('edit_email').value,
         teamDaiSu: document.getElementById('edit_teamDaiSu').value,
+        ketQuaDoiChieu3Level: document.getElementById('edit_ketQuaDoiChieu3Level').value,
+        chiTietDiem3Level: document.getElementById('edit_chiTietDiem3Level').value,
         daLamThu: document.getElementById('edit_daLamThu').value,
         keToanXacNhan: document.getElementById('edit_keToanXacNhan').value,
         datHocBong: document.getElementById('edit_datHocBong').value,
@@ -520,6 +563,26 @@
         closeEditModal();
         showPopup(res.ok ? 'Đã lưu thay đổi' : 'Lỗi lưu dữ liệu', res.message);
         if (res.ok) await loadAdminData();
+      } catch (err) { showPopup('Lỗi kết nối', err.message); }
+    }
+
+    async function triggerVerifyAllExams() {
+      showPopup('Đang đối chiếu 3 Level...', 'Hệ thống đang quét toàn bộ 3 file kết quả thi Level 1, 2, 3 của Viện Nghiên Cứu YHSS và cập nhật bảng Master...');
+      try {
+        const res = await apiPost({ action: 'adminVerifyAllExams', pin: ADMIN_PIN });
+        if (res.ok) {
+          const st = res.stats || {};
+          showPopup('Đối chiếu hoàn tất',
+            `Thời gian: ${res.checkedAt}\n` +
+            `- Tổng hồ sơ đã kiểm tra: ${st.total || 0}\n` +
+            `- Đạt đủ 3 Level (L1-L2-L3): ${st.all3 || 0}\n` +
+            `- Đạt Level 1 & 2 (Thiếu L3): ${st.l12 || 0}\n` +
+            `- Mới đạt Level 1: ${st.l1 || 0}\n` +
+            `- Đạt không liên tục: ${st.other || 0}\n` +
+            `- Chưa có kết quả thi: ${st.none || 0}`
+          );
+          await loadAdminData();
+        } else showPopup('Không thành công', res.message);
       } catch (err) { showPopup('Lỗi kết nối', err.message); }
     }
 
@@ -571,7 +634,8 @@
     function exportRecordsCsv() {
       const headers = [
         'Timestamp', 'Đã làm thư chúc mừng', 'Mã số Gems', 'Họ và tên', 'Ngày sinh', 'Địa chỉ',
-        'Số Điện Thoại', 'Email', 'Tốt nghiệp', 'Team Đại Sứ', 'Hoàn thành 3 Level',
+        'Số Điện Thoại', 'Email', 'Tốt nghiệp', 'Team Đại Sứ', 'Hoàn thành 3 Level (Khai báo)',
+        'Đối chiếu 3 Level (Thực tế)', 'Chi tiết điểm 3 Level',
         '5 máy Sứ Giả', 'Máy ghi danh HB', 'Kế Toán Xác nhận', 'ĐẠT HỌC BỔNG',
         'CẤP THƯ CHÚC MỪNG', 'Tuần check tri ân', 'Đơn hàng', 'Ghi chú quản trị', 'Nguồn dữ liệu'
       ];
@@ -581,6 +645,7 @@
         rows.push([
           r.timestamp, r.daLamThu, r.maGems, r.hoTen, r.ngaySinh, r.diaChi,
           r.soDienThoai, r.email, r.totNghiep, r.teamDaiSu, r.hoanThanh3Level,
+          r.ketQuaDoiChieu3Level, r.chiTietDiem3Level,
           r.namMaySuGia, r.mayGhiDanh, r.keToanXacNhan, r.datHocBong,
           r.capThuChucMung, r.tuanCheckTriAn, r.donHang, r.ghiChu, r.nguonDuLieu
         ].map(csvEscape).join(','));
