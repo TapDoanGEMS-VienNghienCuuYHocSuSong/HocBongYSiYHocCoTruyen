@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đăng Ký Học Bổng Y Sĩ YHCT K04 – Tập đoàn GEMS &amp; Viện Nghiên Cứu Y Học Sự Sống</title>
+  <title>Học Bổng Toàn Phần Y Sĩ Y Học Cổ Truyền – Tập đoàn GEMS &amp; Viện Nghiên Cứu Y Học Sự Sống</title>
   <link rel="icon" type="image/png" href="./assets/logo_gems_goc.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./config.js"></script>
@@ -17,88 +17,31 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background: linear-gradient(160deg, #E3F4FF 0%, #F4FAFF 40%, #D9F0FF 78%, #CBE9FF 100%);
+      background: linear-gradient(175deg, #D5F1FF 0%, #EBF8FF 36%, #CBEAFF 74%, #9BD6FA 100%);
       color: #00347A;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* ==================== HIỆU ỨNG NƯỚC TINH KHIẾT 3D CHUYỂN ĐỘNG ==================== */
-    .water-scene {
+    /* ==================== NỀN NƯỚC TINH KHIẾT TỰ NHIÊN CHÂN THẬT (CANVAS 3D + CAUSTICS) ==================== */
+    #pureWaterCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .water-sunbeam {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      overflow: hidden;
-    }
-    .caustic-aura {
-      position: absolute;
-      width: 140vw;
-      height: 140vh;
-      top: -20vh;
-      left: -20vw;
       background:
-        radial-gradient(circle at 22% 24%, rgba(0, 180, 255, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 78% 30%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 50% 80%, rgba(0, 120, 230, 0.18) 0%, transparent 50%);
-      animation: causticDrift 16s ease-in-out infinite alternate;
-    }
-    @keyframes causticDrift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(2%, -1.5%, 0) scale(1.04); }
-      100% { transform: translate3d(-2%, 1.5%, 0) scale(1.01); }
-    }
-
-    .bubble-3d {
-      position: absolute;
-      bottom: -120px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(186, 230, 253, 0.55) 28%,
-        rgba(0, 152, 235, 0.16) 68%,
-        rgba(0, 87, 184, 0.08) 100%);
-      box-shadow:
-        inset -4px -6px 12px rgba(0, 87, 184, 0.16),
-        inset 4px 5px 10px rgba(255, 255, 255, 0.85),
-        0 8px 20px rgba(0, 130, 230, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      animation: bubbleRise linear infinite;
-    }
-    @keyframes bubbleRise {
-      0%   { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
-      15%  { opacity: 0.88; }
-      50%  { transform: translateY(-55vh) translateX(18px) scale(1.04); }
-      85%  { opacity: 0.72; }
-      100% { transform: translateY(-120vh) translateX(-14px) scale(0.95); opacity: 0; }
-    }
-
-    .water-waves {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 170px;
-      overflow: hidden;
-      opacity: 0.75;
-    }
-    .wave-layer {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 200%;
-      height: 100%;
-    }
-    .wave-1 { animation: waveFlow 14s linear infinite; }
-    .wave-2 { animation: waveFlowReverse 20s linear infinite; opacity: 0.65; }
-    @keyframes waveFlow {
-      0%   { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-    @keyframes waveFlowReverse {
-      0%   { transform: translate3d(-50%, 0, 0); }
-      100% { transform: translate3d(0, 0, 0); }
+        radial-gradient(ellipse 68% 42% at 24% 8%, rgba(255, 255, 255, 0.72) 0%, rgba(186, 230, 253, 0.16) 52%, transparent 78%),
+        radial-gradient(ellipse 56% 36% at 80% 18%, rgba(224, 242, 254, 0.62) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(0, 152, 235, 0.08) 72%, rgba(0, 87, 184, 0.16) 100%);
     }
 
     /* ==================== HEADER & GIAO DIỆN GEMS XANH NƯỚC BIỂN ==================== */
@@ -107,17 +50,18 @@
       box-shadow: 0 10px 28px rgba(0, 48, 128, 0.28);
     }
     .program-title-glow {
-      text-shadow: 0 0 22px rgba(125, 211, 252, 0.9), 0 2px 8px rgba(0, 20, 70, 0.75);
+      text-shadow: 0 0 22px rgba(125, 211, 252, 0.92), 0 2px 8px rgba(0, 20, 70, 0.78);
       text-wrap: balance;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.91);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(0, 152, 235, 0.28);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
       box-shadow:
-        0 18px 46px rgba(0, 68, 156, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        0 20px 54px rgba(0, 68, 156, 0.16),
+        0 2px 10px rgba(0, 152, 235, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
     .gems-label {
       color: #004099;
@@ -166,65 +110,107 @@
       transition: background 0.12s ease;
     }
     .suggest-item:hover { background: #E0F2FE; color: #0057B8; }
+
+    /* ==================== SOCIAL & BRAND FOOTER PILLS CÓ MÀU + HIỆU ỨNG ==================== */
+    .social-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.5rem 1.05rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #FFFFFF;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(.22,.61,.36,1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .social-pill::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: left 0.55s ease;
+    }
+    .social-pill:hover::after { left: 140%; }
+    .social-pill:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.08); }
+
+    .social-gems { background: linear-gradient(135deg, #0077E6 0%, #00B4FF 100%); box-shadow: 0 6px 18px rgba(0, 152, 235, 0.38); border: 1px solid rgba(125, 211, 252, 0.55); }
+    .social-gems:hover { box-shadow: 0 10px 26px rgba(0, 180, 255, 0.58); }
+    .social-limes { background: linear-gradient(135deg, #0F766E 0%, #10B981 100%); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35); border: 1px solid rgba(110, 231, 183, 0.5); }
+    .social-limes:hover { box-shadow: 0 10px 26px rgba(16, 185, 129, 0.56); }
+    .social-fb { background: linear-gradient(135deg, #1877F2 0%, #0A58CA 100%); box-shadow: 0 6px 18px rgba(24, 119, 242, 0.42); border: 1px solid rgba(147, 197, 253, 0.55); }
+    .social-fb:hover { box-shadow: 0 10px 26px rgba(24, 119, 242, 0.65); }
+    .social-yt { background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%); box-shadow: 0 6px 18px rgba(255, 0, 0, 0.38); border: 1px solid rgba(252, 165, 165, 0.5); }
+    .social-yt:hover { box-shadow: 0 10px 26px rgba(255, 0, 0, 0.62); }
+
+    .logo-glow-ring {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 16px rgba(56, 189, 248, 0.75);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .logo-glow-ring:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 0 3px #FFFFFF, 0 0 24px rgba(125, 211, 252, 0.95);
+    }
+
     h1, h2, h3 { text-wrap: balance; }
     p { text-wrap: pretty; }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
 
-  <!-- Nền hiệu ứng nước tinh khiết 3D chuyển động -->
-  <div class="water-scene" aria-hidden="true">
-    <div class="caustic-aura"></div>
-    <div class="bubble-3d" style="width:26px;height:26px;left:8%;animation-duration:13s;animation-delay:0s;"></div>
-    <div class="bubble-3d" style="width:44px;height:44px;left:19%;animation-duration:18s;animation-delay:2s;"></div>
-    <div class="bubble-3d" style="width:18px;height:18px;left:31%;animation-duration:11s;animation-delay:4s;"></div>
-    <div class="bubble-3d" style="width:54px;height:54px;left:47%;animation-duration:21s;animation-delay:1s;"></div>
-    <div class="bubble-3d" style="width:30px;height:30px;left:64%;animation-duration:15s;animation-delay:3s;"></div>
-    <div class="bubble-3d" style="width:22px;height:22px;left:77%;animation-duration:12s;animation-delay:5s;"></div>
-    <div class="bubble-3d" style="width:48px;height:48px;left:88%;animation-duration:19s;animation-delay:0.5s;"></div>
-    <div class="bubble-3d" style="width:16px;height:16px;left:93%;animation-duration:10s;animation-delay:6s;"></div>
-
-    <div class="water-waves">
-      <svg class="wave-layer wave-1" viewBox="0 0 1440 160" preserveAspectRatio="none">
-        <path fill="rgba(0, 152, 235, 0.16)" d="M0,72 C240,140 480,10 720,72 C960,134 1200,14 1440,72 L1440,160 L0,160 Z"></path>
-      </svg>
-      <svg class="wave-layer wave-2" viewBox="0 0 1440 160" preserveAspectRatio="none">
-        <path fill="rgba(56, 189, 248, 0.22)" d="M0,96 C300,28 600,148 900,88 C1140,42 1320,120 1440,92 L1440,160 L0,160 Z"></path>
-      </svg>
-    </div>
-  </div>
+  <!-- Nền nước tinh khiết chân thật (Caustics ánh sáng mặt nước + Bọt khí 3D + Gợn sóng tương tác) -->
+  <canvas id="pureWaterCanvas" aria-hidden="true"></canvas>
+  <div class="water-sunbeam" aria-hidden="true"></div>
 
   <!-- Header 3 cột chuẩn GEMS - LIMES -->
   <header class="ocean-header text-white sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-1 md:grid-cols-3 items-center gap-3">
       <a href="./" class="flex items-center justify-center md:justify-start gap-2.5">
-        <img src="./assets/logo_gems_goc.png" alt="Tập đoàn GEMS" class="w-11 h-11 rounded-full bg-white p-0.5 shadow-md object-contain" />
+        <img src="./assets/logo_gems_goc.png" alt="Tập đoàn GEMS" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain logo-glow-ring" />
         <span class="font-extrabold text-sm md:text-base tracking-wide uppercase text-white">Tập đoàn GEMS</span>
       </a>
 
-      <div class="text-center">
-        <h1 id="headerProgramTitle" class="program-title-glow text-lg md:text-2xl font-extrabold tracking-wide uppercase text-white">
-          Học Bổng Y Sĩ YHCT K04
+      <div class="text-center leading-tight">
+        <h1 class="program-title-glow text-lg md:text-2xl font-extrabold tracking-wide uppercase text-white">
+          <span class="block">HỌC BỔNG TOÀN PHẦN</span>
+          <span class="block text-sky-100">Y SĨ Y HỌC CỔ TRUYỀN</span>
         </h1>
-        <p class="text-xs text-sky-100 font-medium mt-0.5">Cổng Đăng Ký Danh Sách Chính Thức</p>
+        <p class="text-xs text-sky-100 font-medium mt-1">Cổng Đăng Ký Danh Sách Chính Thức</p>
       </div>
 
       <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="flex items-center justify-center md:justify-end gap-2.5">
         <span class="font-extrabold text-xs md:text-sm tracking-wide uppercase text-right text-white">Viện Nghiên Cứu Y Học Sự Sống</span>
-        <img src="./assets/logo_vien_limes_goc.png" alt="Viện Nghiên Cứu Y Học Sự Sống" class="w-11 h-11 rounded-full bg-white p-0.5 shadow-md object-contain" />
+        <img src="./assets/logo_vien_limes_goc.png" alt="Viện Nghiên Cứu Y Học Sự Sống" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain logo-glow-ring" />
       </a>
     </div>
   </header>
 
-  <!-- Nội dung chính: Trang Đăng Ký Độc Lập -->
+  <!-- Nội dung chính -->
   <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+    <!-- Thanh khôi phục hồ sơ tạm nếu mạng rớt trước đó (Chống mất dữ liệu 100%) -->
+    <div id="recoveryBanner" class="hidden mb-5 rounded-2xl bg-amber-50/95 border-2 border-amber-300 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-md">
+      <div class="text-xs md:text-sm text-amber-900 font-semibold">
+        Hệ thống phát hiện hồ sơ bạn vừa nhập nhưng chưa gửi xong do kết nối gián đoạn. Dữ liệu vẫn được lưu an toàn trên máy bạn!
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="restorePendingDraft()" class="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+          Khôi phục thông tin
+        </button>
+        <button type="button" onclick="dismissPendingDraft()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-800 text-xs font-semibold">
+          Bỏ qua
+        </button>
+      </div>
+    </div>
+
     <div class="glass-card rounded-3xl p-6 md:p-9">
       <div class="text-center mb-7">
         <h2 class="text-2xl md:text-3xl font-extrabold text-[#0057B8] tracking-tight">
-          Đăng Ký Danh Sách Chính Thức Học Bổng K04
+          Đăng Ký Danh Sách Chính Thức
         </h2>
         <p class="text-sm md:text-base text-[#004494] font-medium mt-2">
-          Điền đầy đủ thông tin chuẩn xác để hệ thống tự động đối chiếu kết quả thi 3 Level và xét duyệt Thư chúc mừng.
+          Điền đầy đủ thông tin chuẩn xác để hệ thống xác minh nhanh kết quả thi 3 Level và xét duyệt Thư chúc mừng.
         </p>
       </div>
 
@@ -258,7 +244,7 @@
           <div>
             <label for="f_soDienThoai" class="block text-sm gems-label mb-1.5">Số Điện Thoại <span class="text-red-500">*</span></label>
             <input type="tel" id="f_soDienThoai" required placeholder="09xxxxxxxx"
-              oninput="validatePhoneLive(); scheduleAutoExamCheck();"
+              oninput="validatePhoneLive()"
               class="w-full px-4 py-2.5 rounded-xl gems-input font-semibold" />
             <p id="phoneStatus" class="text-xs mt-1 font-semibold hidden"></p>
           </div>
@@ -266,24 +252,24 @@
           <div>
             <label for="f_email" class="block text-sm gems-label mb-1.5">Email (@gmail.com) <span class="text-red-500">*</span></label>
             <input type="email" id="f_email" required placeholder="tenban@gmail.com"
-              oninput="validateEmailLive(); scheduleAutoExamCheck();"
+              oninput="validateEmailLive()"
               class="w-full px-4 py-2.5 rounded-xl gems-input font-medium" />
             <p id="emailStatus" class="text-xs mt-1 font-semibold hidden"></p>
           </div>
         </div>
 
-        <!-- BƯỚC KIỂM TRA TỰ ĐỘNG KẾT QUẢ THI 3 LEVEL VIỆN NGHIÊN CỨU YHSS -->
+        <!-- BƯỚC XÁC MINH NHANH KẾT QUẢ THI 3 LEVEL (CHỐNG GỌI LẶP + LƯU ĐỆM TRÌNH DUYỆT) -->
         <div class="rounded-2xl bg-gradient-to-br from-sky-50/95 via-white to-blue-50/95 border-2 border-sky-300/80 p-4 md:p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-sm md:text-base font-extrabold text-[#004099]">
-                Tự Động Kiểm Tra Kết Quả Thi 3 Level (Viện Nghiên Cứu YHSS)
+                Xác Minh Nhanh Kết Quả Thi 3 Level (Viện Nghiên Cứu YHSS)
               </h3>
               <p class="text-xs text-[#0057B8] mt-0.5">
-                Hệ thống tự đối chiếu theo Số điện thoại hoặc Email (@gmail.com) từ dữ liệu kết quả thi Level 1, 2, 3.
+                Nhập SĐT hoặc Email (@gmail.com) rồi bấm nút kiểm tra 1 lần — hệ thống tra cứu tức thì từ bộ nhớ đệm tốc độ cao.
               </p>
             </div>
-            <button type="button" id="btnCheckExam" onclick="runExamProgressCheck(false)"
+            <button type="button" id="btnCheckExam" onclick="runExamProgressCheck()"
               class="px-4 py-2 rounded-xl bg-[#0057B8] hover:bg-[#003B8E] text-white text-xs md:text-sm font-bold shadow transition cursor-pointer">
               Kiểm tra kết quả thi 3 Level
             </button>
@@ -294,19 +280,18 @@
           <div id="examLevelCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
             <div id="cardL1" class="rounded-xl border border-sky-200 bg-white/90 p-3 text-xs">
               <div class="font-extrabold text-[#004099]">LEVEL 1</div>
-              <div class="text-slate-500 mt-1">Nhập SĐT hoặc Email để kiểm tra</div>
+              <div class="text-slate-500 mt-1">Bấm nút kiểm tra để xác minh</div>
             </div>
             <div id="cardL2" class="rounded-xl border border-sky-200 bg-white/90 p-3 text-xs">
               <div class="font-extrabold text-[#004099]">LEVEL 2</div>
-              <div class="text-slate-500 mt-1">Nhập SĐT hoặc Email để kiểm tra</div>
+              <div class="text-slate-500 mt-1">Bấm nút kiểm tra để xác minh</div>
             </div>
             <div id="cardL3" class="rounded-xl border border-sky-200 bg-white/90 p-3 text-xs">
               <div class="font-extrabold text-[#004099]">LEVEL 3</div>
-              <div class="text-slate-500 mt-1">Nhập SĐT hoặc Email để kiểm tra</div>
+              <div class="text-slate-500 mt-1">Bấm nút kiểm tra để xác minh</div>
             </div>
           </div>
 
-          <!-- Dropdown 3 Level tự động chọn theo kết quả kiểm tra -->
           <div class="mt-4">
             <label for="f_level" class="block text-sm gems-label mb-1.5">
               Bạn đã hoàn thành học và thi đạt 3 level chương trình đào tạo của Viện Nghiên Cứu YHSS chưa? <span class="text-red-500">*</span>
@@ -382,24 +367,57 @@
 
         <!-- Nút gửi nổi khối 3D -->
         <div class="pt-3 text-center">
-          <button type="submit" id="btnSubmitForm" class="btn-ocean-3d text-white font-extrabold px-10 py-3.5 rounded-full text-base tracking-wide">
-            Gửi Hồ Sơ Đăng Ký Học Bổng K04
+          <button type="submit" id="btnSubmitForm" class="btn-ocean-3d text-white font-extrabold px-12 py-3.5 rounded-full text-base tracking-wide">
+            Gửi Hồ Sơ Đăng Ký
           </button>
+          <p id="submitRetryNote" class="hidden text-xs font-bold text-[#0057B8] mt-2"></p>
         </div>
       </form>
     </div>
   </main>
 
-  <!-- Chân trang căn giữa (không gắn logo theo chuẩn GEMS) -->
-  <footer class="relative z-10 bg-[#001F5C] text-sky-100 mt-10 py-7 px-4 text-center">
-    <div class="max-w-4xl mx-auto space-y-2">
-      <p class="font-bold text-sm tracking-wide uppercase text-white">Tập đoàn GEMS – Viện Nghiên Cứu Y Học Sự Sống (LIMES)</p>
-      <p class="text-xs text-sky-200/90">Hotline hỗ trợ: 1900888812 | Email: gemshealthmarketing@gmail.com</p>
-      <div class="flex flex-wrap items-center justify-center gap-5 pt-2 text-xs font-semibold">
-        <a href="https://gemsgroup.com.vn" target="_blank" rel="noopener" class="text-sky-200 hover:text-white underline">Website GEMS</a>
-        <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="text-sky-200 hover:text-white underline">Viện Y Học Sự Sống</a>
-        <a href="https://www.facebook.com/VienNghienCuuYHocSuSong" target="_blank" rel="noopener" class="text-sky-200 hover:text-white underline">Facebook LIMES</a>
-        <a href="https://www.youtube.com/@VienYHocSuSongLIMES?sub_confirmation=1" target="_blank" rel="noopener" class="text-sky-200 hover:text-white underline">YouTube LIMES</a>
+  <!-- Chân trang chuyên nghiệp với biểu tượng logo thương hiệu & Social có màu + hiệu ứng phát sáng -->
+  <footer class="relative z-10 bg-gradient-to-b from-[#001F5C] to-[#00133D] text-sky-100 mt-10 py-8 px-4 text-center border-t border-sky-400/25">
+    <div class="max-w-5xl mx-auto space-y-4">
+      <div class="flex items-center justify-center gap-4">
+        <img src="./assets/logo_gems_goc.png" alt="Logo Tập đoàn GEMS" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain logo-glow-ring" />
+        <span class="h-7 w-px bg-sky-300/35"></span>
+        <img src="./assets/logo_vien_limes_goc.png" alt="Logo Viện Nghiên Cứu Y Học Sự Sống" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain logo-glow-ring" />
+      </div>
+
+      <div>
+        <p class="font-extrabold text-sm md:text-base tracking-wide uppercase text-white">Tập đoàn GEMS – Viện Nghiên Cứu Y Học Sự Sống (LIMES)</p>
+        <p class="text-xs text-sky-200/90 mt-1">Hotline hỗ trợ: 1900888812 | Email: gemshealthmarketing@gmail.com</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a href="https://gemsgroup.com.vn" target="_blank" rel="noopener" class="social-pill social-gems">
+          <img src="./assets/logo_gems_goc.png" alt="GEMS" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain shadow-sm" />
+          <span>Website GEMS</span>
+        </a>
+
+        <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="social-pill social-limes">
+          <img src="./assets/logo_vien_limes_goc.png" alt="LIMES" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain shadow-sm" />
+          <span>Viện Y Học Sự Sống</span>
+        </a>
+
+        <a href="https://www.facebook.com/VienNghienCuuYHocSuSong" target="_blank" rel="noopener" class="social-pill social-fb">
+          <span class="w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-sm">
+            <svg class="w-3.5 h-3.5 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/>
+            </svg>
+          </span>
+          <span>Facebook LIMES</span>
+        </a>
+
+        <a href="https://www.youtube.com/@VienYHocSuSongLIMES?sub_confirmation=1" target="_blank" rel="noopener" class="social-pill social-yt">
+          <span class="w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-sm">
+            <svg class="w-3.5 h-3.5 text-[#FF0000]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.5 20.5 12 20.5 12 20.5s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.5V8.5l6.2 3.5-6.2 3.5z"/>
+            </svg>
+          </span>
+          <span>YouTube LIMES</span>
+        </a>
       </div>
     </div>
   </footer>
@@ -417,10 +435,169 @@
 
   <script>
     const CFG = window.GEMS_K04_CONFIG || {};
-    let examCheckTimer = null;
-    let lastCheckedKey = '';
+    const PENDING_DRAFT_KEY = 'gems_yhct_pending_submission_v3';
+    const EXAM_SESSION_CACHE = {};
+    let isCheckingExam = false;
+    let isSubmitting = false;
 
-    // Danh sách chuẩn 63 Tỉnh / Thành phố cũ Việt Nam kèm từ khóa viết tắt
+    /* ==================== MÔ PHỎNG NƯỚC TINH KHIẾT TỰ NHIÊN CHÂN THẬT (CANVAS 60FPS) ==================== */
+    (function initPureWaterCanvas() {
+      const canvas = document.getElementById('pureWaterCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const ripples = [];
+      const bubbles = [];
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Tạo 34 giọt khí tinh khiết đa tầng chiều sâu (gần nét, xa mờ tự nhiên)
+      const count = Math.min(36, Math.max(18, Math.floor(W / 42)));
+      for (let i = 0; i < count; i++) {
+        const depth = Math.random(); // 0 = xa, 1 = gần
+        bubbles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 4 + depth * 17,
+          vy: 0.25 + depth * 0.65,
+          wobbleAmp: 0.35 + depth * 0.7,
+          wobbleFreq: 0.008 + Math.random() * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          depth
+        });
+      }
+
+      // Gợn sóng nhẹ khi di chuột hoặc chạm màn hình
+      let lastRippleTs = 0;
+      function spawnRipple(x, y) {
+        const now = performance.now();
+        if (now - lastRippleTs < 140) return;
+        lastRippleTs = now;
+        ripples.push({ x, y, r: 8, maxR: 135 + Math.random() * 55, alpha: 0.34 });
+        if (ripples.length > 12) ripples.shift();
+      }
+      window.addEventListener('pointermove', e => spawnRipple(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('pointerdown', e => {
+        ripples.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 190, alpha: 0.48 });
+      }, { passive: true });
+
+      function drawCausticRibbons(t) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        for (let band = 0; band < 4; band++) {
+          ctx.beginPath();
+          const baseY = H * (0.22 + band * 0.2);
+          ctx.moveTo(0, baseY);
+          for (let x = 0; x <= W + 60; x += 48) {
+            const y = baseY
+              + Math.sin(x * 0.0038 + t * (0.00055 + band * 0.00012) + band * 1.4) * (24 + band * 6)
+              + Math.cos(x * 0.0072 - t * 0.00042 + band) * 12;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineWidth = 22 + band * 9;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.14 - band * 0.022})`;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawLiquidWaves(t) {
+        const layers = [
+          { yRatio: 0.87, amp: 16, speed: 0.00065, freq: 0.0042, color: 'rgba(0, 152, 235, 0.12)' },
+          { yRatio: 0.91, amp: 13, speed: -0.00085, freq: 0.0055, color: 'rgba(14, 165, 233, 0.16)' },
+          { yRatio: 0.94, amp: 10, speed: 0.0011, freq: 0.0068, color: 'rgba(0, 87, 184, 0.14)' }
+        ];
+        layers.forEach((L, idx) => {
+          ctx.beginPath();
+          const y0 = H * L.yRatio;
+          ctx.moveTo(0, H);
+          for (let x = 0; x <= W + 30; x += 24) {
+            const y = y0 + Math.sin(x * L.freq + t * L.speed + idx * 2.1) * L.amp
+                         + Math.cos(x * L.freq * 1.6 - t * L.speed * 0.7) * (L.amp * 0.35);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fillStyle = L.color;
+          ctx.fill();
+        });
+      }
+
+      function drawRealisticBubble(b) {
+        ctx.save();
+        ctx.globalAlpha = 0.32 + b.depth * 0.52;
+        const grad = ctx.createRadialGradient(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.08, b.x, b.y, b.r);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+        grad.addColorStop(0.28, 'rgba(224, 242, 254, 0.50)');
+        grad.addColorStop(0.75, 'rgba(56, 189, 248, 0.16)');
+        grad.addColorStop(0.94, 'rgba(0, 119, 230, 0.24)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.65)');
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Điểm phản xạ ánh sáng tinh khiết trên bề mặt bọt nước
+        ctx.beginPath();
+        ctx.ellipse(b.x - b.r * 0.34, b.y - b.r * 0.34, b.r * 0.22, b.r * 0.12, -Math.PI / 4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render(t) {
+        ctx.clearRect(0, 0, W, H);
+        drawCausticRibbons(t);
+
+        for (let i = 0; i < bubbles.length; i++) {
+          const b = bubbles[i];
+          b.y -= b.vy;
+          b.x += Math.sin(t * b.wobbleFreq + b.phase) * b.wobbleAmp;
+          if (b.y < -b.r * 2) {
+            b.y = H + b.r * 2;
+            b.x = Math.random() * W;
+          }
+          drawRealisticBubble(b);
+        }
+
+        // Gợn sóng đồng tâm khúc xạ
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 1.9;
+          rp.alpha *= 0.965;
+          if (rp.alpha < 0.015 || rp.r > rp.maxR) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, Math.max(1, rp.r - 4), 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(0, 152, 235, ${(rp.alpha * 0.55).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        drawLiquidWaves(t);
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+
+    /* ==================== DỮ LIỆU 63 TỈNH THÀNH & CHÍNH TẢ ==================== */
     const VIETNAM_63_PROVINCES = [
       { name: 'TP. Hồ Chí Minh', aliases: 'hcm tphcm sg sai gon ho chi minh' },
       { name: 'TP. Hà Nội', aliases: 'hn ha noi hanoi' },
@@ -521,20 +698,11 @@
       document.getElementById('centerPopup').classList.remove('hidden');
     }
     function closePopup() { document.getElementById('centerPopup').classList.add('hidden'); }
-
-    // ==================== KIỂM TRA TỰ ĐỘNG KẾT QUẢ THI 3 LEVEL ====================
-    function scheduleAutoExamCheck() {
-      clearTimeout(examCheckTimer);
-      const phone = document.getElementById('f_soDienThoai').value.replace(/\D/g, '');
-      const email = document.getElementById('f_email').value.trim().toLowerCase();
-      const phoneOk = /^0\d{9,10}$/.test(phone);
-      const emailOk = /^[a-z0-9._%+-]+@gmail\.com$/i.test(email);
-      if (!phoneOk && !emailOk) return;
-      const key = `${phone}|${email}`;
-      if (key === lastCheckedKey) return;
-      examCheckTimer = setTimeout(() => runExamProgressCheck(true), 700);
+    function generateRequestId() {
+      return 'REQ_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
     }
 
+    /* ==================== XÁC MINH NHANH 3 LEVEL (CACHE TRÌNH DUYỆT + CHỐNG GỌI LẶP) ==================== */
     function renderSingleLevelCard(elId, title, lvl) {
       const el = document.getElementById(elId);
       if (lvl && lvl.passed) {
@@ -563,95 +731,103 @@
       }
     }
 
-    async function runExamProgressCheck(isAuto) {
+    function applyExamResultToUI(data) {
+      const banner = document.getElementById('examCheckBanner');
+      renderSingleLevelCard('cardL1', 'LEVEL 1', data.levels && data.levels.L1);
+      renderSingleLevelCard('cardL2', 'LEVEL 2', data.levels && data.levels.L2);
+      renderSingleLevelCard('cardL3', 'LEVEL 3', data.levels && data.levels.L3);
+
+      if (data.suggestedDropdown) {
+        document.getElementById('f_level').value = data.suggestedDropdown;
+      }
+
+      if (data.autoFill) {
+        const nameInput = document.getElementById('f_hoTen');
+        if (!nameInput.value.trim() && data.autoFill.hoTen) {
+          nameInput.value = data.autoFill.hoTen;
+          handleFullNameInput(nameInput);
+        }
+        const emailInput = document.getElementById('f_email');
+        if (!emailInput.value.trim() && data.autoFill.email && /@gmail\.com$/i.test(data.autoFill.email)) {
+          emailInput.value = data.autoFill.email;
+          validateEmailLive();
+        }
+        const phoneInput = document.getElementById('f_soDienThoai');
+        if (!phoneInput.value.trim() && data.autoFill.soDienThoai) {
+          phoneInput.value = data.autoFill.soDienThoai;
+          validatePhoneLive();
+        }
+        const gemsInput = document.getElementById('f_maGems');
+        if (!gemsInput.value.trim() && data.autoFill.maGems) {
+          gemsInput.value = data.autoFill.maGems;
+        }
+      }
+
+      if (data.passedCount === 3) {
+        banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300';
+        banner.textContent = 'Xác thực thành công: ĐẠT ĐỦ 3 LEVEL (L1 - L2 - L3). Hệ thống đã tự động chọn tiến độ bên dưới.';
+      } else if (data.passedCount > 0) {
+        banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-sky-100 text-[#004099] border border-sky-300';
+        banner.textContent = `Kết quả đối chiếu: ${data.statusLabel} (${data.summaryText}). Hệ thống đã tự động chọn tiến độ tương ứng.`;
+      } else {
+        banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
+        banner.textContent = 'Chưa tìm thấy kết quả thi khớp với SĐT hoặc Email này. Bạn vẫn có thể chọn thủ công nếu đã thi bằng email/SĐT khác.';
+      }
+    }
+
+    async function runExamProgressCheck() {
+      if (isCheckingExam) return;
       const apiUrl = (CFG.APPS_SCRIPT_URL || '').trim();
       const phone = document.getElementById('f_soDienThoai').value.replace(/\D/g, '');
       const email = document.getElementById('f_email').value.trim().toLowerCase();
       const maGems = document.getElementById('f_maGems').value.trim().toUpperCase();
 
       if (!phone && !email && !maGems) {
-        if (!isAuto) showPopup('Thiếu thông tin tra cứu', 'Vui lòng nhập Số điện thoại hoặc Email (@gmail.com) trước khi kiểm tra kết quả thi 3 Level.');
+        showPopup('Thiếu thông tin tra cứu', 'Vui lòng nhập Số điện thoại hoặc Email (@gmail.com) trước khi bấm kiểm tra kết quả thi 3 Level.');
         return;
       }
       if (!apiUrl) {
-        if (!isAuto) showPopup('Chưa kết nối máy chủ', 'Hệ thống đang hoàn tất kết nối dữ liệu. Vui lòng thử lại sau ít phút.');
+        showPopup('Chưa kết nối máy chủ', 'Hệ thống đang hoàn tất kết nối dữ liệu. Vui lòng thử lại sau ít phút.');
         return;
       }
 
-      lastCheckedKey = `${phone}|${email}`;
+      // Kiểm tra Cache ngay trong phiên trình duyệt -> 0 lần gọi Apps Script nếu vừa kiểm tra!
+      const cacheKey = `${phone}|${email}|${maGems}`;
+      if (EXAM_SESSION_CACHE[cacheKey]) {
+        applyExamResultToUI(EXAM_SESSION_CACHE[cacheKey]);
+        return;
+      }
+
+      isCheckingExam = true;
       const btn = document.getElementById('btnCheckExam');
       const banner = document.getElementById('examCheckBanner');
       btn.disabled = true;
-      btn.textContent = 'Đang đối chiếu...';
+      btn.textContent = 'Đang xác minh...';
       banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-sky-100 text-[#004099]';
-      banner.textContent = 'Đang kiểm tra kết quả thi từ dữ liệu chính thức Level 1, 2, 3 của Viện Nghiên Cứu YHSS...';
+      banner.textContent = 'Đang tra cứu kết quả thi Level 1, 2, 3 từ bộ nhớ đệm tốc độ cao...';
 
       try {
-        const qs = new URLSearchParams({
-          action: 'checkExamProgress',
-          phone, email, maGems,
-          _t: String(Date.now())
-        });
+        const qs = new URLSearchParams({ action: 'checkExamProgress', phone, email, maGems, _t: String(Date.now()) });
         const res = await fetch(`${apiUrl}?${qs.toString()}`, { cache: 'no-store' });
         const data = await res.json();
-
         if (!data.ok) {
           banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-red-50 text-red-700';
           banner.textContent = data.message || 'Không thể kiểm tra kết quả thi lúc này.';
           return;
         }
-
-        renderSingleLevelCard('cardL1', 'LEVEL 1', data.levels && data.levels.L1);
-        renderSingleLevelCard('cardL2', 'LEVEL 2', data.levels && data.levels.L2);
-        renderSingleLevelCard('cardL3', 'LEVEL 3', data.levels && data.levels.L3);
-
-        if (data.suggestedDropdown) {
-          document.getElementById('f_level').value = data.suggestedDropdown;
-        }
-
-        // Tự động điền Họ tên / Email / SĐT / Mã GEMS nếu ô còn trống và tìm thấy trong hồ sơ thi
-        if (data.autoFill) {
-          const nameInput = document.getElementById('f_hoTen');
-          if (!nameInput.value.trim() && data.autoFill.hoTen) {
-            nameInput.value = data.autoFill.hoTen;
-            handleFullNameInput(nameInput);
-          }
-          const emailInput = document.getElementById('f_email');
-          if (!emailInput.value.trim() && data.autoFill.email && /@gmail\.com$/i.test(data.autoFill.email)) {
-            emailInput.value = data.autoFill.email;
-            validateEmailLive();
-          }
-          const phoneInput = document.getElementById('f_soDienThoai');
-          if (!phoneInput.value.trim() && data.autoFill.soDienThoai) {
-            phoneInput.value = data.autoFill.soDienThoai;
-            validatePhoneLive();
-          }
-          const gemsInput = document.getElementById('f_maGems');
-          if (!gemsInput.value.trim() && data.autoFill.maGems) {
-            gemsInput.value = data.autoFill.maGems;
-          }
-        }
-
-        if (data.passedCount === 3) {
-          banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300';
-          banner.textContent = 'Xác thực thành công: ĐẠT ĐỦ 3 LEVEL (L1 - L2 - L3). Hệ thống đã tự động chọn tiến độ bên dưới.';
-        } else if (data.passedCount > 0) {
-          banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-sky-100 text-[#004099] border border-sky-300';
-          banner.textContent = `Kết quả đối chiếu: ${data.statusLabel} (${data.summaryText}). Hệ thống đã tự động chọn tiến độ tương ứng.`;
-        } else {
-          banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
-          banner.textContent = 'Chưa tìm thấy kết quả thi khớp với SĐT hoặc Email này. Bạn vẫn có thể chọn thủ công nếu đã thi bằng email/SĐT khác.';
-        }
+        EXAM_SESSION_CACHE[cacheKey] = data;
+        applyExamResultToUI(data);
       } catch (err) {
-        banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-red-50 text-red-700';
-        banner.textContent = 'Không thể kết nối máy chủ kiểm tra kết quả thi. Vui lòng thử lại hoặc chọn thủ công bên dưới.';
+        banner.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800';
+        banner.textContent = 'Máy chủ tra cứu đang bận. Bạn có thể chọn tiến độ 3 Level thủ công bên dưới và bấm Gửi hồ sơ bình thường.';
       } finally {
+        isCheckingExam = false;
         btn.disabled = false;
         btn.textContent = 'Kiểm tra kết quả thi 3 Level';
       }
     }
 
-    // ==================== CHUẨN HÓA HỌ TÊN, SĐT, EMAIL, 63 TỈNH THÀNH ====================
+    /* ==================== CHUẨN HÓA & KHÔI PHỤC HỒ SƠ CHỐNG MẤT DỮ LIỆU ==================== */
     function handleFullNameInput(input) {
       const pos = input.selectionStart;
       input.value = input.value.toUpperCase();
@@ -756,8 +932,69 @@
       }
     });
 
+    function checkPendingDraft() {
+      try {
+        const raw = localStorage.getItem(PENDING_DRAFT_KEY);
+        if (raw) document.getElementById('recoveryBanner').classList.remove('hidden');
+      } catch (e) {}
+    }
+    function restorePendingDraft() {
+      try {
+        const raw = localStorage.getItem(PENDING_DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.maGems) document.getElementById('f_maGems').value = d.maGems;
+        if (d.hoTen) { document.getElementById('f_hoTen').value = d.hoTen; handleFullNameInput(document.getElementById('f_hoTen')); }
+        if (d.ngaySinh) document.getElementById('f_ngaySinh').value = d.ngaySinh;
+        if (d.soDienThoai) { document.getElementById('f_soDienThoai').value = d.soDienThoai; validatePhoneLive(); }
+        if (d.email) { document.getElementById('f_email').value = d.email; validateEmailLive(); }
+        if (d.tinh) document.getElementById('f_tinhThanh').value = d.tinh;
+        if (d.diaChiChiTiet) document.getElementById('f_diaChiChiTiet').value = d.diaChiChiTiet;
+        if (d.totNghiep) document.getElementById('f_totNghiep').value = d.totNghiep;
+        if (d.teamDaiSu) document.getElementById('f_teamDaiSu').value = d.teamDaiSu;
+        if (d.hoanThanh3Level) document.getElementById('f_level').value = d.hoanThanh3Level;
+        if (d.namMaySuGia) document.getElementById('f_namMay').value = d.namMaySuGia;
+        if (d.mayGhiDanh) document.getElementById('f_mayGhiDanh').value = d.mayGhiDanh;
+        document.getElementById('recoveryBanner').classList.add('hidden');
+        showPopup('Đã khôi phục thông tin', 'Toàn bộ thông tin hồ sơ của bạn đã được điền lại. Hãy kiểm tra và bấm Gửi Hồ Sơ Đăng Ký.');
+      } catch (e) {}
+    }
+    function dismissPendingDraft() {
+      try { localStorage.removeItem(PENDING_DRAFT_KEY); } catch (e) {}
+      document.getElementById('recoveryBanner').classList.add('hidden');
+    }
+
+    async function postWithAutoRetry(apiUrl, bodyObj, onRetryStatus) {
+      const delays = [1500, 3000, 5000];
+      let lastErr = null;
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(bodyObj)
+          });
+          const data = await res.json();
+          if (data && data.retryable && attempt < delays.length) {
+            onRetryStatus(`Hệ thống đang đông lượt đăng ký, tự động gửi lại an toàn (lần ${attempt + 1}/${delays.length})...`);
+            await new Promise(r => setTimeout(r, delays[attempt]));
+            continue;
+          }
+          return data;
+        } catch (err) {
+          lastErr = err;
+          if (attempt < delays.length) {
+            onRetryStatus(`Đường truyền chập chờn, tự động thử lại an toàn (lần ${attempt + 1}/${delays.length})...`);
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          }
+        }
+      }
+      throw lastErr || new Error('Không thể kết nối máy chủ.');
+    }
+
     async function handleFormSubmit(e) {
       e.preventDefault();
+      if (isSubmitting) return;
       const apiUrl = (CFG.APPS_SCRIPT_URL || '').trim();
       if (!apiUrl) {
         showPopup('Chưa kết nối máy chủ', 'Hệ thống đang hoàn tất kết nối dữ liệu. Vui lòng thử lại sau ít phút.');
@@ -787,61 +1024,70 @@
         ? diaChiChiTiet
         : `${diaChiChiTiet}, ${tinh}`;
 
+      const payloadData = {
+        maGems: document.getElementById('f_maGems').value.trim().toUpperCase(),
+        hoTen,
+        ngaySinh: document.getElementById('f_ngaySinh').value.trim(),
+        diaChi: fullAddress,
+        soDienThoai: phone,
+        email,
+        totNghiep: document.getElementById('f_totNghiep').value,
+        teamDaiSu: document.getElementById('f_teamDaiSu').value.trim(),
+        hoanThanh3Level: document.getElementById('f_level').value,
+        namMaySuGia: document.getElementById('f_namMay').value.trim(),
+        mayGhiDanh: document.getElementById('f_mayGhiDanh').value.trim()
+      };
+
+      // Lưu dự phòng tạm thời trên máy trước khi gửi để không bao giờ mất dữ liệu nếu rớt mạng
+      const clientRequestId = generateRequestId();
+      try {
+        localStorage.setItem(PENDING_DRAFT_KEY, JSON.stringify({ ...payloadData, tinh, diaChiChiTiet, clientRequestId }));
+      } catch (e) {}
+
+      isSubmitting = true;
       const btn = document.getElementById('btnSubmitForm');
+      const retryNote = document.getElementById('submitRetryNote');
       btn.disabled = true;
-      btn.textContent = 'Đang đối chiếu & gửi hồ sơ...';
+      btn.textContent = 'Đang gửi hồ sơ an toàn...';
+      retryNote.classList.add('hidden');
 
       try {
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'submitForm',
-            data: {
-              maGems: document.getElementById('f_maGems').value.trim().toUpperCase(),
-              hoTen,
-              ngaySinh: document.getElementById('f_ngaySinh').value.trim(),
-              diaChi: fullAddress,
-              soDienThoai: phone,
-              email,
-              totNghiep: document.getElementById('f_totNghiep').value,
-              teamDaiSu: document.getElementById('f_teamDaiSu').value.trim(),
-              hoanThanh3Level: document.getElementById('f_level').value,
-              namMaySuGia: document.getElementById('f_namMay').value.trim(),
-              mayGhiDanh: document.getElementById('f_mayGhiDanh').value.trim()
-            }
-          })
+        const data = await postWithAutoRetry(apiUrl, { action: 'submitForm', clientRequestId, data: payloadData }, (msg) => {
+          retryNote.textContent = msg;
+          retryNote.classList.remove('hidden');
         });
-        const data = await res.json();
         if (data.ok) {
+          try { localStorage.removeItem(PENDING_DRAFT_KEY); } catch (e) {}
+          document.getElementById('recoveryBanner').classList.add('hidden');
           document.getElementById('k04RegForm').reset();
-          lastCheckedKey = '';
-          ['nameSpellHint', 'phoneStatus', 'emailStatus', 'examCheckBanner'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          ['nameSpellHint', 'phoneStatus', 'emailStatus', 'examCheckBanner', 'submitRetryNote'].forEach(id => document.getElementById(id).classList.add('hidden'));
           const examLine = data.examStatusLabel ? `\n\nĐối chiếu 3 Level: ${data.examStatusLabel}\n(${data.examSummary || ''})` : '';
-          showPopup('Đăng ký thành công', `Chúc mừng ${data.hoTen}!\nHồ sơ Học bổng Y Sĩ YHCT K04 của bạn đã được ghi nhận vào hệ thống chính thức.${examLine}`);
+          showPopup('Đăng ký thành công', `Chúc mừng ${data.hoTen}!\nHồ sơ Học Bổng Toàn Phần Y Sĩ Y Học Cổ Truyền của bạn đã được ghi nhận an toàn vào hệ thống chính thức.${examLine}`);
         } else {
+          if (data.duplicate) {
+            try { localStorage.removeItem(PENDING_DRAFT_KEY); } catch (e) {}
+          }
           showPopup('Không thể ghi nhận', data.message || 'Vui lòng kiểm tra lại thông tin.');
         }
       } catch (err) {
-        showPopup('Lỗi kết nối', 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra mạng và thử lại.');
+        showPopup('Kết nối tạm gián đoạn', 'Hồ sơ của bạn đã được lưu tạm an toàn trên máy để tránh mất dữ liệu. Vui lòng đợi 5 giây rồi bấm "Gửi Hồ Sơ Đăng Ký" lại nhé!');
       } finally {
+        isSubmitting = false;
         btn.disabled = false;
-        btn.textContent = 'Gửi Hồ Sơ Đăng Ký Học Bổng K04';
+        btn.textContent = 'Gửi Hồ Sơ Đăng Ký';
+        retryNote.classList.add('hidden');
       }
     }
 
     async function initPublicConfig() {
-      if (CFG.PROGRAM_TITLE) document.getElementById('headerProgramTitle').textContent = CFG.PROGRAM_TITLE;
+      checkPendingDraft();
       const apiUrl = (CFG.APPS_SCRIPT_URL || '').trim();
       if (!apiUrl) return;
       try {
         const res = await fetch(`${apiUrl}?action=getPublicConfig&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
-        if (data.ok) {
-          if (data.programTitle) document.getElementById('headerProgramTitle').textContent = data.programTitle;
-          if (Array.isArray(data.teamSuggestions) && data.teamSuggestions.length > 0) {
-            TEAM_SUGGESTIONS = Array.from(new Set([...TEAM_SUGGESTIONS, ...data.teamSuggestions]));
-          }
+        if (data.ok && Array.isArray(data.teamSuggestions) && data.teamSuggestions.length > 0) {
+          TEAM_SUGGESTIONS = Array.from(new Set([...TEAM_SUGGESTIONS, ...data.teamSuggestions]));
         }
       } catch (e) {}
     }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cổng Quản Trị Học Bổng K04 – Tập đoàn GEMS &amp; Viện Nghiên Cứu Y Học Sự Sống</title>
+  <title>Cổng Quản Trị Học Bổng Toàn Phần Y Sĩ YHCT – Tập đoàn GEMS &amp; LIMES</title>
   <link rel="icon" type="image/png" href="./assets/logo_gems_goc.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./config.js"></script>
@@ -36,35 +36,37 @@
     }
     .btn-ocean-3d:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-ocean-3d:active { transform: translateY(2px); }
+    .logo-glow-ring {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 14px rgba(56, 189, 248, 0.7);
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
 
-  <!-- Header 3 cột chuẩn GEMS - LIMES -->
   <header class="ocean-header text-white sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-1 md:grid-cols-3 items-center gap-3">
       <a href="./" class="flex items-center justify-center md:justify-start gap-2.5">
-        <img src="./assets/logo_gems_goc.png" alt="Tập đoàn GEMS" class="w-11 h-11 rounded-full bg-white p-0.5 shadow object-contain" />
+        <img src="./assets/logo_gems_goc.png" alt="Tập đoàn GEMS" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain logo-glow-ring" />
         <span class="font-extrabold text-sm md:text-base tracking-wide uppercase">Tập đoàn GEMS</span>
       </a>
-      <div class="text-center">
-        <h1 class="program-title-glow text-lg md:text-xl font-extrabold tracking-wide uppercase text-white">
-          Cổng Quản Trị Học Bổng K04
+      <div class="text-center leading-tight">
+        <h1 class="program-title-glow text-base md:text-xl font-extrabold tracking-wide uppercase text-white">
+          <span class="block">CỔNG QUẢN TRỊ HỌC BỔNG TOÀN PHẦN</span>
+          <span class="block text-sky-100">Y SĨ Y HỌC CỔ TRUYỀN</span>
         </h1>
-        <p class="text-xs text-sky-100 mt-0.5">Đồng bộ tự động, đối chiếu thi 3 Level &amp; định dạng màu sắc</p>
+        <p class="text-xs text-sky-100 mt-0.5">Quy mô 200.000 hồ sơ • Đa khóa (K04–K10) • Phân trang &amp; Cache siêu tốc</p>
       </div>
       <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="flex items-center justify-center md:justify-end gap-2.5">
         <span class="font-extrabold text-xs md:text-sm tracking-wide uppercase text-right">Viện Nghiên Cứu Y Học Sự Sống</span>
-        <img src="./assets/logo_vien_limes_goc.png" alt="Viện Nghiên Cứu Y Học Sự Sống" class="w-11 h-11 rounded-full bg-white p-0.5 shadow object-contain" />
+        <img src="./assets/logo_vien_limes_goc.png" alt="Viện Nghiên Cứu Y Học Sự Sống" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain logo-glow-ring" />
       </a>
     </div>
   </header>
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-7">
-    <!-- Khung đăng nhập PIN -->
     <div id="adminLoginBox" class="max-w-md mx-auto glass-card rounded-3xl p-7 text-center mt-8">
       <h2 class="text-2xl font-extrabold text-[#0057B8]">Xác Thực Quản Trị Viên</h2>
-      <p class="text-sm text-[#004494] mt-1.5 mb-5">Nhập mã PIN quản trị để mở bảng điều khiển tổng hợp, đối chiếu kết quả thi 3 Level và đồng bộ tự động.</p>
+      <p class="text-sm text-[#004494] mt-1.5 mb-5">Nhập mã PIN quản trị để mở bảng điều khiển đa khóa, đối chiếu 3 Level và đồng bộ tự động.</p>
       <input type="password" id="adminPinInput" placeholder="Nhập mã PIN quản trị"
         onkeydown="if(event.key==='Enter') handleAdminLogin()"
         class="w-full px-4 py-3 rounded-xl border-2 border-sky-300 text-center tracking-widest text-base text-[#002D72] font-bold focus:border-[#0057B8] outline-none mb-4" />
@@ -72,39 +74,37 @@
         Đăng nhập Cổng Quản trị
       </button>
       <div class="mt-4">
-        <a href="./" class="text-xs font-semibold text-[#0057B8] hover:underline">Quay về trang Đăng ký Học bổng K04</a>
+        <a href="./" class="text-xs font-semibold text-[#0057B8] hover:underline">Quay về trang Đăng ký Học bổng</a>
       </div>
     </div>
 
-    <!-- Bảng điều khiển sau đăng nhập -->
     <div id="adminDashboard" class="hidden space-y-6">
       <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl font-extrabold text-[#0057B8]">Bảng Điều Khiển Quản Trị &amp; Sao Lưu K04</h2>
-          <p class="text-xs text-[#004494] mt-0.5">Mọi chỉnh sửa tại đây được khóa bảo vệ, không bị ghi đè khi chạy đồng bộ tự động.</p>
+          <h2 class="text-xl font-extrabold text-[#0057B8]">Bảng Điều Khiển Quản Trị Đa Khóa &amp; Sao Lưu</h2>
+          <p id="shardInfoText" class="text-xs text-[#004494] mt-0.5">Tự động phân vùng mỗi 50.000 hồ sơ • Mọi chỉnh sửa Admin đều được khóa bảo vệ.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="triggerSyncNow()" class="btn-ocean-3d text-white font-semibold px-4 py-2.5 rounded-xl text-sm">
-            Đồng bộ ngay
-          </button>
-          <button onclick="triggerVerifyAllExams()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-            Đối chiếu thi 3 Level
-          </button>
-          <button onclick="triggerFormatSheet()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-            Định dạng bảng màu
-          </button>
-          <button onclick="exportRecordsCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-            Xuất CSV (Excel / Canva)
-          </button>
-          <a id="btnOpenMasterSheet" href="#" target="_blank" rel="noopener" class="bg-sky-100 hover:bg-sky-200 text-[#00347A] font-semibold px-4 py-2.5 rounded-xl text-sm transition hidden">
-            Mở Bảng tính Master
-          </a>
-          <a id="btnOpenCanva" href="#" target="_blank" rel="noopener" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold px-4 py-2.5 rounded-xl text-sm transition hidden">
-            Mẫu Thư Canva
-          </a>
-          <button onclick="handleAdminLogout()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-            Đăng xuất
-          </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 bg-sky-50 border border-sky-300 rounded-xl px-3 py-1.5">
+            <span class="text-xs font-bold text-[#004099]">Khóa mở ĐK:</span>
+            <select id="defaultCohortSelect" onchange="handleChangeDefaultCohort(this.value)" class="text-xs font-extrabold text-[#0057B8] bg-transparent outline-none cursor-pointer">
+              <option value="K04">K04</option>
+              <option value="K05">K05</option>
+              <option value="K06">K06</option>
+              <option value="K07">K07</option>
+              <option value="K08">K08</option>
+              <option value="K09">K09</option>
+              <option value="K10">K10</option>
+            </select>
+          </div>
+          <button onclick="triggerSyncNow()" class="btn-ocean-3d text-white font-semibold px-3.5 py-2 rounded-xl text-xs md:text-sm">Đồng bộ ngay</button>
+          <button onclick="triggerVerifyAllExams()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-3.5 py-2 rounded-xl text-xs md:text-sm transition">Đối chiếu thi 3 Level</button>
+          <button onclick="triggerRefreshCache()" class="bg-cyan-600 hover:bg-cyan-700 text-white font-semibold px-3.5 py-2 rounded-xl text-xs md:text-sm transition">Làm mới Cache thi</button>
+          <button onclick="triggerFormatSheet()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-3.5 py-2 rounded-xl text-xs md:text-sm transition">Định dạng bảng màu</button>
+          <button onclick="exportRecordsCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-xl text-xs md:text-sm transition">Xuất CSV</button>
+          <a id="btnOpenMasterSheet" href="#" target="_blank" rel="noopener" class="bg-sky-100 hover:bg-sky-200 text-[#00347A] font-semibold px-3.5 py-2 rounded-xl text-xs md:text-sm transition hidden">Bảng tính Master</a>
+          <a id="btnOpenCanva" href="#" target="_blank" rel="noopener" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold px-3.5 py-2 rounded-xl text-xs md:text-sm transition hidden">Mẫu Thư Canva</a>
+          <button onclick="handleAdminLogout()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-3.5 py-2 rounded-xl text-xs md:text-sm transition">Đăng xuất</button>
         </div>
       </div>
 
@@ -138,23 +138,27 @@
 
       <!-- Tabs con -->
       <div class="flex flex-wrap gap-2 border-b border-sky-200 pb-2">
-        <button onclick="switchAdminSubTab('records')" id="subBtnRecords" class="px-4 py-2 rounded-lg text-sm font-bold bg-[#0057B8] text-white">
-          Danh sách Hồ sơ K04
-        </button>
-        <button onclick="switchAdminSubTab('sources')" id="subBtnSources" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-[#00347A] border border-sky-200">
-          Nguồn Sao lưu Tự động
-        </button>
-        <button onclick="switchAdminSubTab('logs')" id="subBtnLogs" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-[#00347A] border border-sky-200">
-          Nhật ký Đồng bộ
-        </button>
+        <button onclick="switchAdminSubTab('records')" id="subBtnRecords" class="px-4 py-2 rounded-lg text-sm font-bold bg-[#0057B8] text-white">Danh sách Hồ sơ Học Bổng</button>
+        <button onclick="switchAdminSubTab('sources')" id="subBtnSources" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-[#00347A] border border-sky-200">Nguồn Sao lưu Tự động</button>
+        <button onclick="switchAdminSubTab('logs')" id="subBtnLogs" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-[#00347A] border border-sky-200">Nhật ký Đồng bộ</button>
       </div>
 
-      <!-- SUB-TAB 1: HỒ SƠ -->
+      <!-- SUB-TAB 1: HỒ SƠ (PHÂN TRANG PHÍA MÁY CHỦ) -->
       <div id="subRecords" class="glass-card rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center gap-3">
-          <input type="text" id="searchInput" oninput="renderRecordsTable()" placeholder="Tìm theo họ tên, SĐT, mã GEMS, team Đại sứ, điểm thi..."
-            class="flex-1 min-w-[240px] px-4 py-2.5 rounded-xl border border-sky-300 text-[#002D72] focus:border-[#0057B8] outline-none text-sm" />
-          <select id="filterStatus" onchange="renderRecordsTable()" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm text-[#002D72] font-semibold bg-white">
+          <input type="text" id="searchInput" onkeydown="if(event.key==='Enter') loadAdminData(1)" placeholder="Tìm theo họ tên, SĐT, mã GEMS, khóa học... (nhấn Enter hoặc nút Lọc)"
+            class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-sky-300 text-[#002D72] focus:border-[#0057B8] outline-none text-sm" />
+          <select id="filterCohort" onchange="loadAdminData(1)" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm text-[#002D72] font-bold bg-white">
+            <option value="ALL">Tất cả các khóa</option>
+            <option value="K04">Khóa K04</option>
+            <option value="K05">Khóa K05</option>
+            <option value="K06">Khóa K06</option>
+            <option value="K07">Khóa K07</option>
+            <option value="K08">Khóa K08</option>
+            <option value="K09">Khóa K09</option>
+            <option value="K10">Khóa K10</option>
+          </select>
+          <select id="filterStatus" onchange="loadAdminData(1)" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm text-[#002D72] font-semibold bg-white">
             <option value="ALL">Tất cả trạng thái</option>
             <option value="EXAM_ALL3">Đối chiếu: Đạt đủ 3 Level (L1-L2-L3)</option>
             <option value="EXAM_L12">Đối chiếu: Đạt Level 1 &amp; 2 (Thiếu L3)</option>
@@ -164,6 +168,7 @@
             <option value="CHUA_THU">Chưa làm thư chúc mừng</option>
             <option value="ADMIN_LOCKED">Đã chỉnh sửa bởi Admin</option>
           </select>
+          <button onclick="loadAdminData(1)" class="px-4 py-2.5 rounded-xl bg-[#0057B8] hover:bg-[#003B8E] text-white text-sm font-bold">Lọc</button>
         </div>
 
         <div class="overflow-x-auto rounded-xl border border-sky-200">
@@ -171,6 +176,7 @@
             <thead class="bg-[#001F5C] text-white">
               <tr>
                 <th class="p-3 whitespace-nowrap">STT</th>
+                <th class="p-3 whitespace-nowrap">Khóa</th>
                 <th class="p-3 whitespace-nowrap">Mã GEMS</th>
                 <th class="p-3 whitespace-nowrap">Họ và tên</th>
                 <th class="p-3 whitespace-nowrap">SĐT</th>
@@ -185,22 +191,30 @@
             <tbody id="recordsTbody" class="divide-y divide-sky-100 bg-white"></tbody>
           </table>
         </div>
+
+        <!-- Thanh phân trang chịu tải 200.000 dòng -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs font-semibold text-[#004099]">
+          <div id="paginationInfo">Đang hiển thị 0 hồ sơ</div>
+          <div class="flex items-center gap-2">
+            <button id="btnPrevPage" onclick="changePage(-1)" class="px-3.5 py-1.5 rounded-lg border border-sky-300 bg-white hover:bg-sky-50 disabled:opacity-40">Trang trước</button>
+            <span id="pageIndicator" class="px-2">1 / 1</span>
+            <button id="btnNextPage" onclick="changePage(1)" class="px-3.5 py-1.5 rounded-lg border border-sky-300 bg-white hover:bg-sky-50 disabled:opacity-40">Trang sau</button>
+          </div>
+        </div>
       </div>
 
       <!-- SUB-TAB 2: NGUỒN SAO LƯU -->
       <div id="subSources" class="hidden space-y-5">
         <div class="glass-card rounded-2xl p-5">
-          <h3 class="text-base font-bold text-[#0057B8] mb-3">Thêm File Nguồn Sao Lưu Mới</h3>
+          <h3 class="text-base font-bold text-[#0057B8] mb-3">Thêm File Nguồn Sao Lưu Mới (K04, K05, K06...)</h3>
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <input type="text" id="newSrcCode" placeholder="Mã nguồn (VD: K04_BO_SUNG)" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm uppercase" />
+            <input type="text" id="newSrcCode" placeholder="Mã nguồn (VD: K05_GOC)" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm uppercase" />
             <input type="text" id="newSrcName" placeholder="Tên gợi nhớ file nguồn" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm" />
             <input type="text" id="newSrcUrl" placeholder="Link hoặc ID bảng tính nguồn" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm" />
-            <input type="text" id="newSrcTab" placeholder="Tên tab (VD: K04)" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm" />
+            <input type="text" id="newSrcTab" placeholder="Tên tab (VD: K05)" class="px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm" />
           </div>
           <div class="mt-3 text-right">
-            <button onclick="handleAddSource()" class="btn-ocean-3d text-white font-semibold px-6 py-2 rounded-xl text-sm">
-              Thêm nguồn sao lưu
-            </button>
+            <button onclick="handleAddSource()" class="btn-ocean-3d text-white font-semibold px-6 py-2 rounded-xl text-sm">Thêm nguồn sao lưu</button>
           </div>
         </div>
 
@@ -243,25 +257,32 @@
   </main>
 
   <footer class="bg-[#001F5C] text-sky-100 mt-10 py-6 px-4 text-center text-xs">
-    <p class="font-bold uppercase">Tập đoàn GEMS – Viện Nghiên Cứu Y Học Sự Sống (LIMES) | Cổng Quản Trị Nội Bộ</p>
+    <p class="font-bold uppercase">Tập đoàn GEMS – Viện Nghiên Cứu Y Học Sự Sống (LIMES) | Cổng Quản Trị Học Bổng Toàn Phần Y Sĩ YHCT</p>
   </footer>
 
-  <!-- Modal Chỉnh sửa Hồ sơ (Dropdown đồng bộ màu sắc với Sheet) -->
+  <!-- Modal Chỉnh sửa Hồ sơ -->
   <div id="editModal" class="fixed inset-0 z-[150] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border-2 border-sky-200">
       <div class="flex items-center justify-between border-b border-sky-100 pb-3 mb-4">
-        <h3 class="text-lg font-extrabold text-[#0057B8]">Chỉnh Sửa &amp; Duyệt Hồ Sơ K04</h3>
+        <h3 class="text-lg font-extrabold text-[#0057B8]">Chỉnh Sửa &amp; Duyệt Hồ Sơ Học Bổng</h3>
         <button onclick="closeEditModal()" class="text-slate-500 hover:text-slate-800 font-bold text-xl px-2">&times;</button>
       </div>
       <input type="hidden" id="edit_recordKey" />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
         <div>
-          <label class="font-bold text-[#004099]">Họ và tên</label>
-          <input id="edit_hoTen" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 uppercase font-semibold" />
+          <label class="font-bold text-[#004099]">Khóa học</label>
+          <select id="edit_khoaHoc" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 bg-white font-extrabold text-[#0057B8]">
+            <option value="K04">K04</option><option value="K05">K05</option><option value="K06">K06</option>
+            <option value="K07">K07</option><option value="K08">K08</option><option value="K09">K09</option><option value="K10">K10</option>
+          </select>
         </div>
         <div>
           <label class="font-bold text-[#004099]">Mã số GEMS</label>
           <input id="edit_maGems" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 uppercase" />
+        </div>
+        <div>
+          <label class="font-bold text-[#004099]">Họ và tên</label>
+          <input id="edit_hoTen" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 uppercase font-semibold" />
         </div>
         <div>
           <label class="font-bold text-[#004099]">Số Điện Thoại</label>
@@ -285,10 +306,6 @@
             <option value="CHƯA CÓ KẾT QUẢ THI">CHƯA CÓ KẾT QUẢ THI</option>
           </select>
         </div>
-        <div class="md:col-span-2">
-          <label class="font-bold text-[#004099]">Chi tiết điểm &amp; Số chứng nhận 3 Level</label>
-          <input id="edit_chiTietDiem3Level" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 text-xs bg-sky-50/60" />
-        </div>
         <div>
           <label class="font-bold text-[#004099]">Đã làm thư chúc mừng</label>
           <select id="edit_daLamThu" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 bg-white font-semibold">
@@ -297,6 +314,10 @@
             <option value="Đang thiết kế">Đang thiết kế</option>
             <option value="Đã làm xong">Đã làm xong</option>
           </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="font-bold text-[#004099]">Chi tiết điểm &amp; Số chứng nhận 3 Level</label>
+          <input id="edit_chiTietDiem3Level" class="w-full mt-1 px-3 py-2 rounded-lg border border-sky-300 text-xs bg-sky-50/60" />
         </div>
         <div>
           <label class="font-bold text-[#004099]">Kế Toán Xác nhận Số Máy</label>
@@ -360,9 +381,11 @@
   <script>
     const CFG = window.GEMS_K04_CONFIG || {};
     let ADMIN_PIN = '';
-    let ALL_RECORDS = [];
+    let PAGE_RECORDS = [];
     let ALL_SOURCES = [];
     let ALL_LOGS = [];
+    let CURRENT_PAGE = 1;
+    let TOTAL_PAGES = 1;
 
     function showPopup(title, message) {
       document.getElementById('popupTitle').textContent = title;
@@ -370,7 +393,6 @@
       document.getElementById('centerPopup').classList.remove('hidden');
     }
     function closePopup() { document.getElementById('centerPopup').classList.add('hidden'); }
-    function removeAccents(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
     function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
     async function apiPost(payload) {
@@ -399,27 +421,55 @@
           ADMIN_PIN = pin;
           document.getElementById('adminLoginBox').classList.add('hidden');
           document.getElementById('adminDashboard').classList.remove('hidden');
-          await loadAdminData();
+          await loadAdminData(1);
         } else showPopup('Đăng nhập thất bại', res.message || 'Mã PIN chưa chính xác.');
       } catch (err) { showPopup('Lỗi kết nối', err.message); }
     }
 
     function handleAdminLogout() {
       ADMIN_PIN = '';
-      ALL_RECORDS = [];
+      PAGE_RECORDS = [];
       document.getElementById('adminPinInput').value = '';
       document.getElementById('adminDashboard').classList.add('hidden');
       document.getElementById('adminLoginBox').classList.remove('hidden');
     }
 
-    async function loadAdminData() {
+    async function loadAdminData(page) {
+      CURRENT_PAGE = page || CURRENT_PAGE || 1;
       try {
-        const res = await apiPost({ action: 'adminGetData', pin: ADMIN_PIN });
+        const res = await apiPost({
+          action: 'adminGetData',
+          pin: ADMIN_PIN,
+          page: CURRENT_PAGE,
+          pageSize: 200,
+          cohort: document.getElementById('filterCohort').value,
+          status: document.getElementById('filterStatus').value,
+          q: document.getElementById('searchInput').value.trim()
+        });
         if (!res.ok) return showPopup('Lỗi tải dữ liệu', res.message);
-        ALL_RECORDS = res.records || [];
+
+        PAGE_RECORDS = res.records || [];
         ALL_SOURCES = res.sources || [];
         ALL_LOGS = res.logs || [];
 
+        const pg = res.pagination || { page: 1, totalPages: 1, totalFiltered: PAGE_RECORDS.length, shardCount: 1 };
+        CURRENT_PAGE = pg.page;
+        TOTAL_PAGES = pg.totalPages;
+        document.getElementById('pageIndicator').textContent = `${pg.page} / ${pg.totalPages}`;
+        document.getElementById('paginationInfo').textContent = `Hiển thị ${PAGE_RECORDS.length} / ${pg.totalFiltered.toLocaleString('vi-VN')} hồ sơ khớp bộ lọc`;
+        document.getElementById('btnPrevPage').disabled = pg.page <= 1;
+        document.getElementById('btnNextPage').disabled = pg.page >= pg.totalPages;
+        document.getElementById('shardInfoText').textContent = `Đang quản lý ${pg.shardCount} phân vùng lưu trữ (tự mở rộng mỗi 50.000 hồ sơ) • Dữ liệu Admin được khóa bảo vệ.`;
+
+        const k = res.kpis || {};
+        document.getElementById('kpiTotal').textContent = (k.totalAll || 0).toLocaleString('vi-VN');
+        document.getElementById('kpiExam3').textContent = (k.exam3 || 0).toLocaleString('vi-VN');
+        document.getElementById('kpiMayOk').textContent = (k.mayOk || 0).toLocaleString('vi-VN');
+        document.getElementById('kpiDatHb').textContent = (k.datHb || 0).toLocaleString('vi-VN');
+        document.getElementById('kpiCapThu').textContent = (k.capThu || 0).toLocaleString('vi-VN');
+        document.getElementById('kpiSources').textContent = (k.activeSources || 0).toLocaleString('vi-VN');
+
+        if (res.defaultCohort) document.getElementById('defaultCohortSelect').value = res.defaultCohort;
         if (res.masterSheetUrl) {
           const a = document.getElementById('btnOpenMasterSheet');
           a.href = res.masterSheetUrl; a.classList.remove('hidden');
@@ -429,17 +479,34 @@
           const c = document.getElementById('btnOpenCanva');
           c.href = canvaUrl; c.classList.remove('hidden');
         }
-        updateKpis(); renderRecordsTable(); renderSourcesTable(); renderLogsTable();
+
+        renderRecordsTable(); renderSourcesTable(); renderLogsTable();
       } catch (err) { showPopup('Lỗi kết nối', err.message); }
     }
 
-    function updateKpis() {
-      document.getElementById('kpiTotal').textContent = ALL_RECORDS.length;
-      document.getElementById('kpiExam3').textContent = ALL_RECORDS.filter(r => r.ketQuaDoiChieu3Level === 'ĐẠT ĐỦ 3 LEVEL (L1-L2-L3)').length;
-      document.getElementById('kpiMayOk').textContent = ALL_RECORDS.filter(r => /ĐỦ|OK/i.test(r.keToanXacNhan)).length;
-      document.getElementById('kpiDatHb').textContent = ALL_RECORDS.filter(r => r.datHocBong === 'ĐẠT HỌC BỔNG').length;
-      document.getElementById('kpiCapThu').textContent = ALL_RECORDS.filter(r => r.capThuChucMung === 'ĐÃ CẤP THƯ' || r.daLamThu === 'Đã làm xong').length;
-      document.getElementById('kpiSources').textContent = ALL_SOURCES.filter(s => s.active).length;
+    function changePage(delta) {
+      const next = CURRENT_PAGE + delta;
+      if (next >= 1 && next <= TOTAL_PAGES) loadAdminData(next);
+    }
+
+    async function handleChangeDefaultCohort(cohort) {
+      try {
+        const res = await apiPost({ action: 'adminSetDefaultCohort', pin: ADMIN_PIN, cohort });
+        showPopup(res.ok ? 'Đã đổi khóa đăng ký' : 'Lỗi', res.message);
+      } catch (err) { showPopup('Lỗi kết nối', err.message); }
+    }
+
+    function cohortBadgeClass(k) {
+      const map = {
+        K04: 'bg-blue-100 text-blue-800 border-blue-300',
+        K05: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        K06: 'bg-amber-100 text-amber-800 border-amber-300',
+        K07: 'bg-violet-100 text-violet-800 border-violet-300',
+        K08: 'bg-pink-100 text-pink-800 border-pink-300',
+        K09: 'bg-teal-100 text-teal-800 border-teal-300',
+        K10: 'bg-orange-100 text-orange-800 border-orange-300'
+      };
+      return map[String(k || '').toUpperCase()] || 'bg-slate-100 text-slate-700 border-slate-300';
     }
 
     function examBadgeClass(st) {
@@ -451,28 +518,16 @@
     }
 
     function renderRecordsTable() {
-      const q = removeAccents(document.getElementById('searchInput').value.trim());
-      const st = document.getElementById('filterStatus').value;
-      const filtered = ALL_RECORDS.filter(r => {
-        if (st === 'EXAM_ALL3' && r.ketQuaDoiChieu3Level !== 'ĐẠT ĐỦ 3 LEVEL (L1-L2-L3)') return false;
-        if (st === 'EXAM_L12' && r.ketQuaDoiChieu3Level !== 'ĐẠT LEVEL 1 & 2 (THIẾU L3)') return false;
-        if (st === 'EXAM_NONE' && r.ketQuaDoiChieu3Level !== 'CHƯA CÓ KẾT QUẢ THI') return false;
-        if (st === 'MAY_OK' && !/ĐỦ|OK/i.test(r.keToanXacNhan)) return false;
-        if (st === 'DAT_HB' && r.datHocBong !== 'ĐẠT HỌC BỔNG') return false;
-        if (st === 'CHUA_THU' && (r.capThuChucMung === 'ĐÃ CẤP THƯ' || r.daLamThu === 'Đã làm xong')) return false;
-        if (st === 'ADMIN_LOCKED' && !(r.trangThaiAdmin || '').includes('Đã khóa')) return false;
-        if (!q) return true;
-        return removeAccents([r.maGems, r.hoTen, r.soDienThoai, r.email, r.teamDaiSu, r.ketQuaDoiChieu3Level, r.chiTietDiem3Level].join(' ')).includes(q);
-      });
-
       const tbody = document.getElementById('recordsTbody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-slate-500">Không có hồ sơ phù hợp.</td></tr>';
+      if (PAGE_RECORDS.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="11" class="p-6 text-center text-slate-500">Không có hồ sơ phù hợp.</td></tr>';
         return;
       }
-      tbody.innerHTML = filtered.map((r, idx) => `
+      const startStt = (CURRENT_PAGE - 1) * 200;
+      tbody.innerHTML = PAGE_RECORDS.map((r, idx) => `
         <tr class="hover:bg-sky-50/70 transition">
-          <td class="p-3 text-slate-500">${idx + 1}</td>
+          <td class="p-3 text-slate-500">${startStt + idx + 1}</td>
+          <td class="p-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${cohortBadgeClass(r.khoaHoc)}">${escapeHtml(r.khoaHoc || 'K04')}</span></td>
           <td class="p-3 font-mono text-xs text-[#0057B8] font-bold">${escapeHtml(r.maGems || '-')}</td>
           <td class="p-3 font-bold text-[#002D72]">${escapeHtml(r.hoTen)}</td>
           <td class="p-3 font-mono">${escapeHtml(r.soDienThoai)}</td>
@@ -519,9 +574,10 @@
     }
 
     function openEditModal(recordKey) {
-      const rec = ALL_RECORDS.find(r => r.recordKey === recordKey);
+      const rec = PAGE_RECORDS.find(r => r.recordKey === recordKey);
       if (!rec) return;
       document.getElementById('edit_recordKey').value = rec.recordKey;
+      document.getElementById('edit_khoaHoc').value = rec.khoaHoc || 'K04';
       document.getElementById('edit_hoTen').value = rec.hoTen || '';
       document.getElementById('edit_maGems').value = rec.maGems || '';
       document.getElementById('edit_soDienThoai').value = rec.soDienThoai || '';
@@ -543,6 +599,7 @@
     async function saveAdminEdit() {
       const recordKey = document.getElementById('edit_recordKey').value;
       const updates = {
+        khoaHoc: document.getElementById('edit_khoaHoc').value,
         hoTen: document.getElementById('edit_hoTen').value,
         maGems: document.getElementById('edit_maGems').value,
         soDienThoai: document.getElementById('edit_soDienThoai').value,
@@ -562,12 +619,20 @@
         const res = await apiPost({ action: 'adminUpdateRow', pin: ADMIN_PIN, recordKey, updates });
         closeEditModal();
         showPopup(res.ok ? 'Đã lưu thay đổi' : 'Lỗi lưu dữ liệu', res.message);
-        if (res.ok) await loadAdminData();
+        if (res.ok) await loadAdminData(CURRENT_PAGE);
+      } catch (err) { showPopup('Lỗi kết nối', err.message); }
+    }
+
+    async function triggerRefreshCache() {
+      showPopup('Đang làm mới Cache...', 'Hệ thống đang nạp lại chỉ mục kết quả thi từ 3 file LIMES vào bộ nhớ đệm tốc độ cao...');
+      try {
+        const res = await apiPost({ action: 'adminRefreshExamCache', pin: ADMIN_PIN });
+        showPopup(res.ok ? 'Hoàn tất làm mới Cache' : 'Không thành công', res.message);
       } catch (err) { showPopup('Lỗi kết nối', err.message); }
     }
 
     async function triggerVerifyAllExams() {
-      showPopup('Đang đối chiếu 3 Level...', 'Hệ thống đang quét toàn bộ 3 file kết quả thi Level 1, 2, 3 của Viện Nghiên Cứu YHSS và cập nhật bảng Master...');
+      showPopup('Đang đối chiếu 3 Level...', 'Hệ thống đang quét toàn bộ 3 file kết quả thi Level 1, 2, 3 và cập nhật các phân vùng Master...');
       try {
         const res = await apiPost({ action: 'adminVerifyAllExams', pin: ADMIN_PIN });
         if (res.ok) {
@@ -581,7 +646,7 @@
             `- Đạt không liên tục: ${st.other || 0}\n` +
             `- Chưa có kết quả thi: ${st.none || 0}`
           );
-          await loadAdminData();
+          await loadAdminData(CURRENT_PAGE);
         } else showPopup('Không thành công', res.message);
       } catch (err) { showPopup('Lỗi kết nối', err.message); }
     }
@@ -601,7 +666,7 @@
         if (res.ok) {
           const lines = (res.summary || []).map(s => s.ok ? `- ${s.tenNguon || s.maNguon}: +${s.added} mới, ${s.updated} cập nhật` : `- ${s.maNguon}: Lỗi (${s.error})`);
           showPopup('Đồng bộ hoàn tất', 'Thời gian: ' + res.syncedAt + '\n' + (lines.join('\n') || 'Không có thay đổi mới.'));
-          await loadAdminData();
+          await loadAdminData(CURRENT_PAGE);
         } else showPopup('Đồng bộ không thành công', res.message);
       } catch (err) { showPopup('Lỗi đồng bộ', err.message); }
     }
@@ -618,7 +683,7 @@
         showPopup(res.ok ? 'Đã thêm nguồn' : 'Không thể thêm', res.message);
         if (res.ok) {
           ['newSrcCode', 'newSrcName', 'newSrcUrl', 'newSrcTab'].forEach(id => document.getElementById(id).value = '');
-          await loadAdminData();
+          await loadAdminData(CURRENT_PAGE);
         }
       } catch (err) { showPopup('Lỗi kết nối', err.message); }
     }
@@ -626,14 +691,14 @@
     async function toggleSource(maNguon, active) {
       try {
         const res = await apiPost({ action: 'adminToggleSource', pin: ADMIN_PIN, maNguon, active });
-        if (res.ok) await loadAdminData();
+        if (res.ok) await loadAdminData(CURRENT_PAGE);
         else showPopup('Lỗi', res.message);
       } catch (err) { showPopup('Lỗi kết nối', err.message); }
     }
 
     function exportRecordsCsv() {
       const headers = [
-        'Timestamp', 'Đã làm thư chúc mừng', 'Mã số Gems', 'Họ và tên', 'Ngày sinh', 'Địa chỉ',
+        'Khóa học', 'Timestamp', 'Đã làm thư chúc mừng', 'Mã số Gems', 'Họ và tên', 'Ngày sinh', 'Địa chỉ',
         'Số Điện Thoại', 'Email', 'Tốt nghiệp', 'Team Đại Sứ', 'Hoàn thành 3 Level (Khai báo)',
         'Đối chiếu 3 Level (Thực tế)', 'Chi tiết điểm 3 Level',
         '5 máy Sứ Giả', 'Máy ghi danh HB', 'Kế Toán Xác nhận', 'ĐẠT HỌC BỔNG',
@@ -641,9 +706,9 @@
       ];
       const csvEscape = v => '"' + String(v || '').replace(/"/g, '""') + '"';
       const rows = [headers.map(csvEscape).join(',')];
-      ALL_RECORDS.forEach(r => {
+      PAGE_RECORDS.forEach(r => {
         rows.push([
-          r.timestamp, r.daLamThu, r.maGems, r.hoTen, r.ngaySinh, r.diaChi,
+          r.khoaHoc || 'K04', r.timestamp, r.daLamThu, r.maGems, r.hoTen, r.ngaySinh, r.diaChi,
           r.soDienThoai, r.email, r.totNghiep, r.teamDaiSu, r.hoanThanh3Level,
           r.ketQuaDoiChieu3Level, r.chiTietDiem3Level,
           r.namMaySuGia, r.mayGhiDanh, r.keToanXacNhan, r.datHocBong,
@@ -653,7 +718,7 @@
       const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'DanhSach_HocBong_K04_Master.csv';
+      a.download = `DanhSach_HocBong_YSi_YHCT_Trang_${CURRENT_PAGE}.csv`;
       a.click();
     }
   </script>
